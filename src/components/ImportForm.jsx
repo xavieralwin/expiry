@@ -210,7 +210,7 @@ export default function ImportForm({ onClose, onSave, defaultPageType }) {
               disabled={importing}
             />
             {file ? (
-              <p className="text-slate-800 dark:text-slate-100 font-medium">Selected: <span className="text-purple-600 dark:text-purple-400">{file.name}</span></p>
+              <p className="text-slate-800 dark:text-slate-100 font-medium">Selected: <span className="text-cyan-600 dark:text-cyan-400">{file.name}</span></p>
             ) : (
               <div>
                 <p className="text-slate-600 dark:text-slate-300 font-medium mb-1">Click to select an Excel or CSV file</p>
@@ -220,15 +220,15 @@ export default function ImportForm({ onClose, onSave, defaultPageType }) {
           </div>
 
           {importing && (
-            <div className="space-y-2 bg-purple-50 dark:bg-purple-950/40 p-4 rounded-xl border border-purple-100 dark:border-purple-900/50">
-              <div className="flex justify-between text-sm font-semibold text-purple-900 dark:text-purple-200">
+            <div className="space-y-2 bg-cyan-50/60 dark:bg-cyan-950/40 p-4 rounded-xl border border-cyan-100 dark:border-cyan-900/50">
+              <div className="flex justify-between text-sm font-semibold text-cyan-900 dark:text-cyan-200">
                 <span>{typeof progress.current === 'string' ? progress.current : `Progress: ${progress.current} / ${progress.total}`}</span>
                 <span>{typeof progress.current === 'string' ? '' : `${Math.round((progress.current / (progress.total || 1)) * 100)}%`}</span>
               </div>
-              <div className="w-full bg-purple-200 dark:bg-purple-900/60 rounded-full h-2.5">
-                <div className="bg-[#a78bfa] h-2.5 rounded-full" style={{ width: typeof progress.current === 'string' ? '100%' : `${Math.round((progress.current / (progress.total || 1)) * 100)}%` }}></div>
+              <div className="w-full bg-cyan-100 dark:bg-cyan-950/60 rounded-full h-2.5">
+                <div className="bg-cyan-500 h-2.5 rounded-full" style={{ width: typeof progress.current === 'string' ? '100%' : `${Math.round((progress.current / (progress.total || 1)) * 100)}%` }}></div>
               </div>
-              <p className="text-xs text-purple-700 dark:text-purple-300 pt-1">
+              <p className="text-xs text-cyan-700 dark:text-cyan-300 pt-1">
                 ✅ Imported: {progress.success} | ❌ Skipped (duplicates/errors): {progress.failed}
               </p>
             </div>
@@ -251,7 +251,7 @@ export default function ImportForm({ onClose, onSave, defaultPageType }) {
               type="button" 
               onClick={() => { trackButtonClick('ImportForm - Start Import'); handleImport(); }}
               disabled={!file || importing || IS_DB_MIGRATION_ACTIVE} 
-              className="px-6 py-2.5 bg-[#a78bfa] hover:bg-[#9061f9] text-purple-950 rounded-xl font-bold shadow-md transition-all disabled:opacity-50 cursor-pointer"
+              className="px-6 py-2.5 bg-cyan-500 hover:bg-[#9061f9] text-purple-950 rounded-xl font-bold shadow-md transition-all disabled:opacity-50 cursor-pointer"
             >
               {importing ? 'Importing...' : 'Start Import'}
             </button>

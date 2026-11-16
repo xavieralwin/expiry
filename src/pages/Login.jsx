@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Lock } from 'lucide-react';
+import leafIcon from '../assets/leaf-icon.png';
 import { trackButtonClick } from '../lib/analytics';
 
 export default function Login() {
@@ -18,58 +19,58 @@ export default function Login() {
     if (username === 'admin' && password === 'admin123') {
       localStorage.setItem('isAuthenticated', 'true');
       // Force page reload or navigation
-      window.location.href = '/'; 
+      window.location.href = '/';
     } else {
       setError('Invalid username or password.');
     }
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center items-center p-4">
-      <div className="w-full max-w-md bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100">
-        <div className="bg-[#bfdbfe] p-8 text-center">
-          <div className="bg-white/40 p-4 rounded-full inline-block mb-4 backdrop-blur-sm shadow-sm">
-            <Lock className="w-8 h-8 text-blue-900" />
+    <div className="min-h-screen bg-slate-100 dark:bg-[#060e18] flex flex-col justify-center items-center p-4">
+      <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+        <div className="bg-gradient-to-br from-slate-900 via-slate-900 to-teal-950 p-8 text-center border-b border-cyan-500/20">
+          <div className="relative inline-flex items-center justify-center p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 mb-3 shadow-md">
+            <img src={leafIcon} alt="SG Tracker Logo" className="w-12 h-12 object-contain animate-leaf-sway select-none" />
           </div>
-          <h2 className="text-3xl font-bold text-blue-950">URL Tracker</h2>
-          <p className="text-blue-800 mt-2">Sign in to manage expiry records</p>
+          <h2 className="text-2xl font-bold tracking-tight text-white">SG Tracker</h2>
+
         </div>
-        
+
         <div className="p-8 pb-10">
-          <form onSubmit={handleLogin} className="space-y-6">
+          <form onSubmit={handleLogin} className="space-y-5">
             {error && (
-              <div className="bg-red-50 text-red-600 p-4 rounded-xl text-sm border border-red-100 text-center font-medium">
+              <div className="bg-rose-500/10 text-rose-600 dark:text-rose-400 p-3.5 rounded-xl text-xs border border-rose-500/20 text-center font-semibold">
                 {error}
               </div>
             )}
-            
+
             <div>
-              <label className="block text-sm font-semibold text-slate-700 mb-2">Username</label>
-              <input 
-                type="text" 
+              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Username</label>
+              <input
+                type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="w-full border border-slate-200 rounded-xl p-3 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none transition-all"
+                className="w-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-xl p-3 focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 outline-none transition-all text-sm"
                 placeholder="admin"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-slate-700 mb-2">Password</label>
-              <input 
-                type="password" 
+              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Password</label>
+              <input
+                type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full border border-slate-200 rounded-xl p-3 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none transition-all"
+                className="w-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-xl p-3 focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 outline-none transition-all text-sm"
                 placeholder="••••••••"
                 required
               />
             </div>
 
-            <button 
-              type="submit" 
-              className="w-full bg-[#a78bfa] hover:bg-[#9061f9] text-purple-950 p-3.5 rounded-xl font-bold shadow-md transition-all flex justify-center items-center mt-4 cursor-pointer"
+            <button
+              type="submit"
+              className="w-full bg-cyan-600 hover:bg-cyan-700 text-white p-3.5 rounded-xl font-bold shadow-md shadow-cyan-600/20 transition-all flex justify-center items-center mt-5 cursor-pointer text-sm"
             >
               Sign In
             </button>

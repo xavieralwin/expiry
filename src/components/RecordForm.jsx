@@ -110,13 +110,13 @@ export default function RecordForm({ initialData, onClose, onSave, defaultPageTy
           
           <div>
             <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">{formData.pageType === 'Akamai 301 Redirect' || formData.pageType === 'Rewrite Rule' ? 'Live URL (Must be unique)' : 'Full & Complete URL (Must be unique)'}</label>
-            <input type="url" name="url" required value={formData.url} onChange={handleChange} placeholder="https://www.citibank.com.sg/..." className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 rounded-lg p-2 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none transition-all" />
+            <input type="url" name="url" required value={formData.url} onChange={handleChange} placeholder="https://www.citibank.com.sg/..." className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 rounded-lg p-2 focus:ring-2 focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 outline-none transition-all" />
           </div>
 
           {(formData.pageType === 'Vanity URL' || formData.pageType === 'Akamai 301 Redirect' || formData.pageType === 'Rewrite Rule') && (
-            <div className="bg-purple-50/50 dark:bg-purple-950/30 p-4 rounded-xl border border-purple-100 dark:border-purple-900/40">
+            <div className="bg-cyan-50/50 dark:bg-cyan-950/30 p-4 rounded-xl border border-cyan-100 dark:border-cyan-900/40">
               <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">{formData.pageType === 'Rewrite Rule' ? 'Origin URL' : 'Destination/Landing URL'}</label>
-              <input type="text" name="landingUrl" value={formData.landingUrl} onChange={handleChange} placeholder={formData.pageType === 'Rewrite Rule' ? "https://..." : "e.g. www.100gourmet.sg/"} className="w-full border border-slate-300 dark:border-slate-700 rounded-lg p-2 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none transition-all bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500" />
+              <input type="text" name="landingUrl" value={formData.landingUrl} onChange={handleChange} placeholder={formData.pageType === 'Rewrite Rule' ? "https://..." : "e.g. www.100gourmet.sg/"} className="w-full border border-slate-300 dark:border-slate-700 rounded-lg p-2 focus:ring-2 focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 outline-none transition-all bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500" />
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">The actual destination the URL redirects to.</p>
             </div>
           )}
@@ -125,12 +125,12 @@ export default function RecordForm({ initialData, onClose, onSave, defaultPageTy
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Content owner SOEID</label>
-                <input type="text" name="ownerSoeid" required={formData.pageType !== 'Akamai 301 Redirect'} value={formData.ownerSoeid} onChange={handleChange} placeholder="e.g. AB12345" className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 rounded-lg p-2 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none transition-all" />
+                <input type="text" name="ownerSoeid" required={formData.pageType !== 'Akamai 301 Redirect'} value={formData.ownerSoeid} onChange={handleChange} placeholder="e.g. AB12345" className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 rounded-lg p-2 focus:ring-2 focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 outline-none transition-all" />
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Content Owner Email ID</label>
-                <input type="email" name="ownerEmail" required={formData.pageType !== 'Akamai 301 Redirect'} value={formData.ownerEmail} onChange={handleChange} placeholder="owner@citi.com" className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 rounded-lg p-2 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none transition-all" />
+                <input type="email" name="ownerEmail" required={formData.pageType !== 'Akamai 301 Redirect'} value={formData.ownerEmail} onChange={handleChange} placeholder="owner@citi.com" className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 rounded-lg p-2 focus:ring-2 focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 outline-none transition-all" />
               </div>
             </div>
           )}
@@ -139,7 +139,7 @@ export default function RecordForm({ initialData, onClose, onSave, defaultPageTy
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Page Type</label>
-                <select name="pageType" value={formData.pageType} onChange={handleChange} className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 rounded-lg p-2 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none transition-all">
+                <select name="pageType" value={formData.pageType} onChange={handleChange} className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 rounded-lg p-2 focus:ring-2 focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 outline-none transition-all">
                   <option value="HTML">HTML</option>
                   <option value="PDF">PDF</option>
                   <option value="EDM">EDM</option>
@@ -154,7 +154,7 @@ export default function RecordForm({ initialData, onClose, onSave, defaultPageTy
                 <>
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Page Status</label>
-                    <select name="status" value={formData.status} onChange={handleChange} className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 rounded-lg p-2 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none transition-all">
+                    <select name="status" value={formData.status} onChange={handleChange} className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 rounded-lg p-2 focus:ring-2 focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 outline-none transition-all">
                       <option value="Live">Live</option>
                       <option value="Deleted">Deleted</option>
                       <option value="Active">Active</option>
@@ -164,7 +164,7 @@ export default function RecordForm({ initialData, onClose, onSave, defaultPageTy
 
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Environment</label>
-                    <select name="environment" value={formData.environment} onChange={handleChange} className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 rounded-lg p-2 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none transition-all">
+                    <select name="environment" value={formData.environment} onChange={handleChange} className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 rounded-lg p-2 focus:ring-2 focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 outline-none transition-all">
                       <option value="ICMS">ICMS</option>
                       <option value="AEM">AEM</option>
                       <option value="Drupal">Drupal</option>
@@ -173,7 +173,7 @@ export default function RecordForm({ initialData, onClose, onSave, defaultPageTy
 
                   <div className="lg:col-span-1">
                     <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Expiry Date</label>
-                    <input type="date" name="expiryDate" required={formData.pageType !== 'Akamai 301 Redirect'} value={formData.expiryDate} onChange={handleChange} className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 rounded-lg p-2 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none transition-all" />
+                    <input type="date" name="expiryDate" required={formData.pageType !== 'Akamai 301 Redirect'} value={formData.expiryDate} onChange={handleChange} className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 rounded-lg p-2 focus:ring-2 focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 outline-none transition-all" />
                   </div>
                 </>
               )}
@@ -184,11 +184,11 @@ export default function RecordForm({ initialData, onClose, onSave, defaultPageTy
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Content Owner</label>
-                <input type="text" name="ownerName" required={formData.pageType !== 'Akamai 301 Redirect'} value={formData.ownerName} onChange={handleChange} placeholder="Owner Name" className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 rounded-lg p-2 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none transition-all" />
+                <input type="text" name="ownerName" required={formData.pageType !== 'Akamai 301 Redirect'} value={formData.ownerName} onChange={handleChange} placeholder="Owner Name" className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 rounded-lg p-2 focus:ring-2 focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 outline-none transition-all" />
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">WMR No</label>
-                <input type="text" name="wmrNo" value={formData.wmrNo || ''} onChange={handleChange} placeholder="e.g. WMR12345" className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 rounded-lg p-2 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none transition-all" />
+                <input type="text" name="wmrNo" value={formData.wmrNo || ''} onChange={handleChange} placeholder="e.g. WMR12345" className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 rounded-lg p-2 focus:ring-2 focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 outline-none transition-all" />
               </div>
             </div>
           )}
@@ -197,18 +197,18 @@ export default function RecordForm({ initialData, onClose, onSave, defaultPageTy
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">CHG</label>
-                <input type="text" name="chgNo" value={formData.chgNo || ''} onChange={handleChange} placeholder="e.g. CHG0123456" className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 rounded-lg p-2 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none transition-all" />
+                <input type="text" name="chgNo" value={formData.chgNo || ''} onChange={handleChange} placeholder="e.g. CHG0123456" className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 rounded-lg p-2 focus:ring-2 focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 outline-none transition-all" />
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Release Date</label>
-                <input type="date" name="releaseDate" value={formData.releaseDate || ''} onChange={handleChange} className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 rounded-lg p-2 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 outline-none transition-all" />
+                <input type="date" name="releaseDate" value={formData.releaseDate || ''} onChange={handleChange} className="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 rounded-lg p-2 focus:ring-2 focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 outline-none transition-all" />
               </div>
             </div>
           )}
 
           <div className="pt-4 flex justify-end space-x-3 border-t border-slate-100 dark:border-slate-800">
             <button type="button" onClick={() => { trackButtonClick('RecordForm - Cancel'); onClose(); }} disabled={saving} className="px-4 py-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg cursor-pointer">Cancel</button>
-            <button type="submit" disabled={saving || IS_DB_MIGRATION_ACTIVE} className="px-6 py-2 bg-[#a78bfa] hover:bg-[#9061f9] text-purple-950 rounded-lg font-bold shadow-sm transition-all disabled:opacity-50 cursor-pointer">
+            <button type="submit" disabled={saving || IS_DB_MIGRATION_ACTIVE} className="px-6 py-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold text-sm rounded-lg font-bold shadow-sm transition-all disabled:opacity-50 cursor-pointer">
               {saving ? 'Saving...' : 'Save Record'}
             </button>
           </div>

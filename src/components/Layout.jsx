@@ -5,6 +5,7 @@ import { trackButtonClick } from '../lib/analytics';
 import { IS_DB_MIGRATION_ACTIVE, IS_DB_MIGRATION_COMPLETE } from '../lib/maintenance';
 import MaintenanceModal from './MaintenanceModal';
 import { fetchMALeaves } from '../lib/api';
+import leafIcon from '../assets/leaf-icon.png';
 
 function parseDateString(dateStr) {
   if (!dateStr || typeof dateStr !== 'string') return null;
@@ -122,7 +123,7 @@ export default function Layout() {
     sessionStorage.setItem('migration_complete_dismissed', 'true');
     setIsMigrationCompleteDismissed(true);
   };
-  
+
   const handleLogout = () => {
     trackButtonClick('Layout - Sign Out');
     localStorage.removeItem('isAuthenticated');
@@ -133,16 +134,24 @@ export default function Layout() {
     setIsMobileMenuOpen(false);
   };
 
+  const getNavLinkClass = ({ isActive }) => `
+    flex items-center space-x-2.5 px-3 py-2 rounded-lg text-xs transition-all group
+    ${isActive
+      ? 'bg-cyan-500/10 dark:bg-cyan-950/50 text-cyan-800 dark:text-cyan-300 font-semibold border border-cyan-500/25 dark:border-cyan-500/30 shadow-2xs'
+      : 'text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100 font-medium'
+    }
+  `;
+
   return (
-    <div className="flex h-screen w-full bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans overflow-hidden transition-colors duration-200">
-      
+    <div className="flex h-screen w-full bg-slate-50 dark:bg-[#060e18] text-slate-800 dark:text-slate-100 font-sans overflow-hidden transition-colors duration-200">
+
       {/* Mobile Header */}
-      <div className="md:hidden fixed top-0 left-0 right-0 h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-4 z-20 shadow-sm">
-        <div className="flex items-center space-x-2">
-          <div className="bg-[#a78bfa] p-1.5 rounded-lg">
-            <Activity className="w-5 h-5 text-purple-950" />
+      <div className="md:hidden fixed top-0 left-0 right-0 h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-4 z-20 shadow-xs">
+        <div className="flex items-center space-x-2.5">
+          <div className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 shadow-2xs">
+            <img src={leafIcon} alt="SG Tracker Logo" className="w-7 h-7 object-contain animate-leaf-sway select-none" />
           </div>
-          <h1 className="text-lg font-bold text-slate-800 dark:text-slate-100">URL Tracker</h1>
+          <h1 className="text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight">SG Tracker</h1>
         </div>
         <div className="flex items-center space-x-1">
           <button
@@ -150,9 +159,9 @@ export default function Layout() {
             className="p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
             title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           >
-            {darkMode ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5 text-indigo-500" />}
+            {darkMode ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5 text-cyan-600" />}
           </button>
-          <button 
+          <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
           >
@@ -163,155 +172,207 @@ export default function Layout() {
 
       {/* Mobile Menu Overlay */}
       {isMobileMenuOpen && (
-        <div 
-          className="md:hidden fixed inset-0 bg-slate-900/60 z-30 backdrop-blur-xs"
+        <div
+          className="md:hidden fixed inset-0 bg-slate-950/60 z-30 backdrop-blur-xs"
           onClick={closeMobileMenu}
         />
       )}
 
       {/* Sidebar */}
       <aside className={`
-        fixed md:static inset-y-0 left-0 z-40 w-64 bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-r border-slate-200 dark:border-slate-800 flex flex-col transition-transform duration-300 ease-in-out
+        fixed md:static inset-y-0 left-0 z-40 w-64 bg-slate-100/90 dark:bg-slate-900/95 text-slate-600 dark:text-slate-300 border-r border-slate-200 dark:border-slate-800/80 flex flex-col transition-transform duration-300 ease-in-out backdrop-blur-md
         ${isMobileMenuOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'}
         md:translate-x-0 md:flex
       `}>
-        <div className="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between md:justify-start space-x-3 bg-slate-100 dark:bg-slate-900 md:bg-transparent">
+        <div className="p-4 border-b border-slate-200 dark:border-slate-800/80 flex items-center justify-between space-x-2.5">
           <div className="flex items-center space-x-3">
-            <div className="bg-[#a78bfa] p-2 rounded-xl">
-              <Activity className="w-5 h-5 text-purple-950" />
+            <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700/80 shadow-2xs cursor-pointer">
+              <img
+                src={leafIcon}
+                alt="SG Tracker Logo"
+                className="w-8 h-8 object-contain animate-leaf-sway select-none"
+              />
             </div>
-            <h1 className="text-xl font-bold text-slate-800 dark:text-slate-100">
-              URL Tracker
-            </h1>
+            <div>
+              <h1 className="text-[15px] font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-none uppercase">
+                SG Tracker
+              </h1>
+
+            </div>
           </div>
-          <button onClick={closeMobileMenu} className="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg md:hidden cursor-pointer">
+          <button onClick={closeMobileMenu} className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg md:hidden cursor-pointer">
             <X className="w-5 h-5" />
           </button>
         </div>
-        
-        <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
-          <NavLink 
-            to="/" 
+
+        <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
+          <NavLink
+            to="/"
             onClick={() => { trackButtonClick('Sidebar - Dashboard'); closeMobileMenu(); }}
-            className={({isActive}) => `flex items-center space-x-3 px-4 py-3 rounded-xl transition-all ${isActive ? 'bg-[#86efac] text-emerald-950 font-bold shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 hover:text-slate-800 dark:hover:text-slate-100'}`}
+            className={getNavLinkClass}
           >
-            <LayoutDashboard className="w-5 h-5" />
-            <span>Dashboard</span>
+            {({ isActive }) => (
+              <>
+                <LayoutDashboard className={`w-4 h-4 shrink-0 transition-colors ${isActive ? 'text-cyan-600 dark:text-cyan-400' : 'text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200'}`} />
+                <span>Dashboard</span>
+              </>
+            )}
           </NavLink>
 
-          <NavLink 
-            to="/records" 
+          <NavLink
+            to="/records"
             onClick={() => { trackButtonClick('Sidebar - All Records'); closeMobileMenu(); }}
-            className={({isActive}) => `flex items-center space-x-3 px-4 py-3 rounded-xl transition-all ${isActive ? 'bg-[#a78bfa] text-purple-950 font-bold shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 hover:text-slate-800 dark:hover:text-slate-100'}`}
+            className={getNavLinkClass}
           >
-            <List className="w-5 h-5" />
-            <span>All Records</span>
+            {({ isActive }) => (
+              <>
+                <List className={`w-4 h-4 shrink-0 transition-colors ${isActive ? 'text-cyan-600 dark:text-cyan-400' : 'text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200'}`} />
+                <span>All Records</span>
+              </>
+            )}
           </NavLink>
 
-          <NavLink 
-            to="/vanity" 
+          <NavLink
+            to="/vanity"
             onClick={() => { trackButtonClick('Sidebar - Vanity URLs'); closeMobileMenu(); }}
-            className={({isActive}) => `flex items-center space-x-3 px-4 py-3 rounded-xl transition-all ${isActive ? 'bg-[#fef08a] text-yellow-950 font-bold shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 hover:text-slate-800 dark:hover:text-slate-100'}`}
+            className={getNavLinkClass}
           >
-            <Globe className="w-5 h-5" />
-            <span>Vanity URLs</span>
+            {({ isActive }) => (
+              <>
+                <Globe className={`w-4 h-4 shrink-0 transition-colors ${isActive ? 'text-cyan-600 dark:text-cyan-400' : 'text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200'}`} />
+                <span>Vanity URLs</span>
+              </>
+            )}
           </NavLink>
 
-          <NavLink 
-            to="/akamai" 
+          <NavLink
+            to="/akamai"
             onClick={() => { trackButtonClick('Sidebar - Akamai Redirects'); closeMobileMenu(); }}
-            className={({isActive}) => `flex items-center space-x-3 px-4 py-3 rounded-xl transition-all ${isActive ? 'bg-[#93c5fd] text-blue-950 font-bold shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 hover:text-slate-800 dark:hover:text-slate-100'}`}
+            className={getNavLinkClass}
           >
-            <Network className="w-5 h-5" />
-            <span>Akamai</span>
+            {({ isActive }) => (
+              <>
+                <Network className={`w-4 h-4 shrink-0 transition-colors ${isActive ? 'text-cyan-600 dark:text-cyan-400' : 'text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200'}`} />
+                <span>Akamai</span>
+              </>
+            )}
           </NavLink>
 
-          <NavLink 
-            to="/rewrite-rules" 
+          <NavLink
+            to="/rewrite-rules"
             onClick={() => { trackButtonClick('Sidebar - Rewrite Rules'); closeMobileMenu(); }}
-            className={({isActive}) => `flex items-center space-x-3 px-4 py-3 rounded-xl transition-all ${isActive ? 'bg-[#fda4af] text-rose-950 font-bold shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 hover:text-slate-800 dark:hover:text-slate-100'}`}
+            className={getNavLinkClass}
           >
-            <Link className="w-5 h-5" />
-            <span>Rewrite Rules</span>
+            {({ isActive }) => (
+              <>
+                <Link className={`w-4 h-4 shrink-0 transition-colors ${isActive ? 'text-cyan-600 dark:text-cyan-400' : 'text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200'}`} />
+                <span>Rewrite Rules</span>
+              </>
+            )}
           </NavLink>
-          
-          <NavLink 
-            to="/expiring" 
+
+          <NavLink
+            to="/expiring"
             onClick={() => { trackButtonClick('Sidebar - Expiring Soon'); closeMobileMenu(); }}
-            className={({isActive}) => `flex items-center space-x-3 px-4 py-3 rounded-xl transition-all ${isActive ? 'bg-orange-500 text-white font-bold shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 hover:text-slate-800 dark:hover:text-slate-100'}`}
+            className={getNavLinkClass}
           >
-            <Clock className="w-5 h-5" />
-            <span>Expiring Soon</span>
+            {({ isActive }) => (
+              <>
+                <Clock className={`w-4 h-4 shrink-0 transition-colors ${isActive ? 'text-amber-500' : 'text-amber-500/80 group-hover:text-amber-600'}`} />
+                <div className="flex items-center justify-between w-full">
+                  <span>Expiring Soon</span>
+                  <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/20">
+                    Action
+                  </span>
+                </div>
+              </>
+            )}
           </NavLink>
 
-          <NavLink 
-            to="/tracker" 
+          <NavLink
+            to="/tracker"
             onClick={() => { trackButtonClick('Sidebar - Tracker'); closeMobileMenu(); }}
-            className={({isActive}) => `flex items-center space-x-3 px-4 py-3 rounded-xl transition-all ${isActive ? 'bg-[#c4b5fd] text-violet-950 font-bold shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 hover:text-slate-800 dark:hover:text-slate-100'}`}
+            className={getNavLinkClass}
           >
-            <TableProperties className="w-5 h-5 text-indigo-500 dark:text-indigo-400" />
-            <div className="flex items-center justify-between w-full">
-              <span>Tracker</span>
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" title="Live Google Sheet Sync"></span>
-            </div>
+            {({ isActive }) => (
+              <>
+                <TableProperties className={`w-4 h-4 shrink-0 transition-colors ${isActive ? 'text-cyan-600 dark:text-cyan-400' : 'text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200'}`} />
+                <div className="flex items-center justify-between w-full">
+                  <span>Tracker</span>
+                  <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" title="Live Google Sheet Sync"></span>
+                </div>
+              </>
+            )}
           </NavLink>
 
-          <NavLink 
-            to="/page-tracker" 
+          <NavLink
+            to="/page-tracker"
             onClick={() => { trackButtonClick('Sidebar - Page Code Diff'); closeMobileMenu(); }}
-            className={({isActive}) => `flex items-center space-x-3 px-4 py-3 rounded-xl transition-all ${isActive ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold shadow-md shadow-indigo-500/20' : 'text-slate-500 dark:text-slate-400 hover:bg-purple-100 dark:hover:bg-purple-900/30 hover:text-purple-900 dark:hover:text-purple-300 font-medium'}`}
+            className={getNavLinkClass}
           >
-            <GitCompare className="w-5 h-5 text-indigo-400" />
-            <div className="flex items-center justify-between w-full">
-              <span>Codebase</span>
-              <span className="px-1.5 py-0.5 text-[9px] font-extrabold rounded-md bg-purple-500/30 text-purple-200 uppercase tracking-wider">
-                Pages
-              </span>
-            </div>
+            {({ isActive }) => (
+              <>
+                <GitCompare className={`w-4 h-4 shrink-0 transition-colors ${isActive ? 'text-cyan-600 dark:text-cyan-400' : 'text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200'}`} />
+                <div className="flex items-center justify-between w-full">
+                  <span>Codebase</span>
+                  <span className="px-1.5 py-0.5 text-[10px] font-bold rounded bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 uppercase tracking-wider">
+                    Pages
+                  </span>
+                </div>
+              </>
+            )}
           </NavLink>
 
-          <NavLink 
-            to="/ma-leave-tracker" 
+          <NavLink
+            to="/ma-leave-tracker"
             onClick={() => { trackButtonClick('Sidebar - MA Leave Tracker'); closeMobileMenu(); }}
-            className={({isActive}) => `flex items-center space-x-3 px-4 py-3 rounded-xl transition-all ${isActive ? 'bg-purple-600 text-white font-bold shadow-md' : 'text-slate-500 dark:text-slate-400 hover:bg-purple-100 dark:hover:bg-purple-900/30 hover:text-purple-900 dark:hover:text-purple-300 font-medium'}`}
+            className={getNavLinkClass}
           >
-            <Calendar className="w-5 h-5 text-purple-400" />
-            <div className="flex items-center justify-between w-full">
-              <span>MA Leave Tracker</span>
-              <span className="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
-            </div>
+            {({ isActive }) => (
+              <>
+                <Calendar className={`w-4 h-4 shrink-0 transition-colors ${isActive ? 'text-teal-500 dark:text-teal-400' : 'text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200'}`} />
+                <div className="flex items-center justify-between w-full">
+                  <span>MA Leave Tracker</span>
+                  <span className="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+                </div>
+              </>
+            )}
           </NavLink>
 
-          <NavLink 
-            to="/soe-access-matrix" 
+          <NavLink
+            to="/soe-access-matrix"
             onClick={() => { trackButtonClick('Sidebar - SOE Access'); closeMobileMenu(); }}
-            className={({isActive}) => `flex items-center space-x-3 px-4 py-3 rounded-xl transition-all ${isActive ? 'bg-indigo-600 text-white font-bold shadow-md' : 'text-slate-500 dark:text-slate-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/30 hover:text-indigo-900 dark:hover:text-indigo-300 font-medium'}`}
+            className={getNavLinkClass}
           >
-            <ShieldCheck className="w-5 h-5 text-indigo-400" />
-            <span>SOE Access</span>
+            {({ isActive }) => (
+              <>
+                <ShieldCheck className={`w-4 h-4 shrink-0 transition-colors ${isActive ? 'text-cyan-600 dark:text-cyan-400' : 'text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200'}`} />
+                <span>SOE Access</span>
+              </>
+            )}
           </NavLink>
         </nav>
-        
-        <div className="p-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
+
+        <div className="p-3 border-t border-slate-200 dark:border-slate-800/80 space-y-1.5">
           {/* Theme Toggle Button */}
-          <button 
+          <button
             onClick={toggleDarkMode}
-            className="flex items-center justify-between px-4 py-2.5 rounded-xl w-full bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-300/80 dark:hover:bg-slate-700 transition-all font-semibold text-sm cursor-pointer"
+            className="flex items-center justify-between px-3 py-2 rounded-lg w-full bg-slate-200/60 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all font-medium text-xs cursor-pointer border border-transparent dark:border-slate-700/50"
           >
-            <div className="flex items-center space-x-3">
-              {darkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-500" />}
+            <div className="flex items-center space-x-2.5">
+              {darkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-cyan-600" />}
               <span>{darkMode ? 'Light Theme' : 'Dark Theme'}</span>
             </div>
-            <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-300/80 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold">
+            <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-slate-300/70 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold">
               {darkMode ? 'Dark' : 'Light'}
             </span>
           </button>
 
-          <button 
+          <button
             onClick={handleLogout}
-            className="flex items-center space-x-3 px-4 py-2.5 rounded-xl w-full text-slate-500 dark:text-slate-400 hover:bg-red-100 dark:hover:bg-red-900/30 hover:text-red-700 dark:hover:text-red-400 transition-all font-medium cursor-pointer"
+            className="flex items-center space-x-2.5 px-3 py-2 rounded-lg w-full text-slate-500 dark:text-slate-400 hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-red-600 dark:hover:text-red-400 transition-all font-medium text-xs cursor-pointer"
           >
-            <LogOut className="w-5 h-5" />
+            <LogOut className="w-4 h-4" />
             <span>Sign Out</span>
           </button>
         </div>
@@ -319,22 +380,22 @@ export default function Layout() {
 
       {/* Main Content */}
       <main className="flex-1 min-w-0 overflow-auto pt-16 md:pt-0 relative z-0">
-        
+
         {/* Global MA Leave Notification Banner */}
         {maBannerText && (
-          <div className="bg-gradient-to-r from-purple-900 via-indigo-900 to-purple-950 text-white px-4 py-2.5 flex items-center justify-between gap-3 border-b border-purple-700/50 shadow-md sticky top-0 z-40 backdrop-blur-md">
+          <div className="bg-gradient-to-r from-slate-900 via-teal-950 to-slate-900 text-teal-100 px-4 py-2.5 flex items-center justify-between gap-3 border-b border-teal-500/30 shadow-xs sticky top-0 z-40 backdrop-blur-md">
             <div className="flex items-center justify-center gap-2.5 flex-grow text-xs md:text-sm font-semibold tracking-wide">
-              <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-300 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-purple-400"></span>
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-400"></span>
               </span>
-              <Bell className="w-4 h-4 text-purple-300 flex-shrink-0 animate-bounce" />
-              <span className="text-purple-100 font-bold drop-shadow-sm">
+              <Bell className="w-4 h-4 text-cyan-400 flex-shrink-0" />
+              <span className="text-slate-100 font-semibold drop-shadow-xs">
                 {maBannerText}
               </span>
-              <RouterLink 
-                to="/ma-leave-tracker" 
-                className="ml-2 px-2.5 py-0.5 bg-purple-500/30 hover:bg-purple-500/50 border border-purple-400/40 text-purple-200 rounded-full text-xs font-bold transition-all underline decoration-purple-300 decoration-2 underline-offset-2 hover:text-white"
+              <RouterLink
+                to="/ma-leave-tracker"
+                className="ml-2 px-2.5 py-0.5 bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 rounded-full text-xs font-bold transition-all hover:text-white"
               >
                 View Tracker &rarr;
               </RouterLink>
@@ -364,8 +425,8 @@ export default function Layout() {
                 Database migration completed successfully. Full write access has been restored.
               </span>
             </div>
-            <button 
-              onClick={handleDismissMigrationComplete} 
+            <button
+              onClick={handleDismissMigrationComplete}
               className="text-white hover:text-emerald-100 p-1 rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
               title="Dismiss Notice"
             >

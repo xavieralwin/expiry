@@ -283,89 +283,95 @@ export default function MALeaveTracker() {
   };
 
   return (
-    <div className="p-6 md:p-8 max-w-7xl mx-auto space-y-6">
+    <div className="p-6 md:p-8 w-full space-y-6">
       
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 p-6 rounded-2xl text-white shadow-xl">
-        <div className="space-y-1">
-          <div className="flex items-center space-x-2">
-            <div className="p-2 bg-purple-500/20 rounded-xl border border-purple-400/30 backdrop-blur-sm">
-              <UserCheck className="w-6 h-6 text-purple-300" />
+      <header className="flex flex-col xl:flex-row justify-between items-start xl:items-center bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-3.5 md:p-4 rounded-xl shadow-2xs gap-3">
+        <div className="flex-shrink-0 min-w-max">
+          <div className="flex items-center gap-2.5">
+            <div className="p-2 rounded-lg bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20">
+              <UserCheck className="w-5 h-5" />
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-white">MA Leave Tracker</h1>
-            <span className="px-2.5 py-0.5 text-xs font-bold bg-purple-500/30 text-purple-200 border border-purple-400/30 rounded-full">
-              Mandatory Leave
-            </span>
+            <div>
+              <div className="flex items-center gap-2">
+                <h2 className="text-base md:text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap">
+                  MA Leave Tracker
+                </h2>
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/20">
+                  Mandatory Leave
+                </span>
+              </div>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
+                Track, schedule, and notify team members regarding Mandatory Absence (MA) leaves.
+              </p>
+            </div>
           </div>
-          <p className="text-purple-200/80 text-sm pl-10">
-            Track, schedule, and notify team members regarding Mandatory Absence (MA) leaves.
-          </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col md:flex-row items-stretch md:items-center flex-wrap gap-2 w-full xl:justify-end xl:w-auto">
           <button 
             onClick={handleExportCSV}
-            className="flex items-center space-x-2 px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-xl text-sm font-semibold transition-all border border-white/20 cursor-pointer"
+            className="flex items-center justify-center gap-1.5 px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/60 text-slate-700 dark:text-slate-200 rounded-lg text-xs font-semibold transition-all shadow-2xs cursor-pointer"
           >
-            <Download className="w-4 h-4" />
+            <Download className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
             <span>Export CSV</span>
           </button>
 
           <button 
             onClick={handleOpenAddModal}
-            className="flex items-center space-x-2 px-5 py-2.5 bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-600 hover:to-indigo-700 text-white rounded-xl text-sm font-bold shadow-lg shadow-purple-500/20 transition-all cursor-pointer"
+            className="flex items-center justify-center gap-1.5 px-3 py-1.5 bg-cyan-600 hover:bg-cyan-700 text-white rounded-lg text-xs font-semibold shadow-xs transition-all cursor-pointer"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-3.5 h-3.5" />
             <span>Add MA Leave</span>
           </button>
         </div>
-      </div>
+      </header>
 
       {/* Stats Summary Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Records</p>
-            <p className="text-2xl font-extrabold text-slate-800 dark:text-slate-100 mt-1">{totalCount}</p>
+            <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Records</p>
+            <p className="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mt-0.5">{totalCount}</p>
           </div>
-          <div className="p-3 bg-slate-100 dark:bg-slate-800 rounded-xl text-slate-600 dark:text-slate-300">
-            <Users className="w-6 h-6" />
+          <div className="p-2 bg-slate-100 dark:bg-slate-800 rounded-lg text-slate-600 dark:text-slate-300">
+            <Users className="w-4 h-4" />
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+        <div className="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Completed</p>
-            <p className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">{completedCount}</p>
+            <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Completed</p>
+            <p className="text-lg md:text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">{completedCount}</p>
           </div>
-          <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl text-emerald-600 dark:text-emerald-400">
-            <CheckCircle2 className="w-6 h-6" />
+          <div className="p-2 bg-emerald-50 dark:bg-emerald-950/40 rounded-lg text-emerald-600 dark:text-emerald-400">
+            <CheckCircle2 className="w-4 h-4" />
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-amber-200 dark:border-amber-900/50 shadow-sm flex items-center justify-between bg-amber-50/20 dark:bg-amber-950/10">
+        <div className="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-amber-200/70 dark:border-amber-900/40 shadow-2xs flex items-center justify-between bg-amber-50/10 dark:bg-amber-950/10">
           <div>
-            <p className="text-xs font-semibold text-amber-700 dark:text-amber-400 uppercase tracking-wider">Ongoing / Active</p>
-            <p className="text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-1">{ongoingCount}</p>
+            <p className="text-[11px] font-semibold text-amber-700 dark:text-amber-400 uppercase tracking-wider">Ongoing / Active</p>
+            <p className="text-lg md:text-xl font-bold text-amber-600 dark:text-amber-400 mt-0.5">{ongoingCount}</p>
           </div>
-          <div className="p-3 bg-amber-100 dark:bg-amber-900/40 rounded-xl text-amber-700 dark:text-amber-300">
-            <Clock className="w-6 h-6 animate-spin-slow" />
+          <div className="p-2 bg-amber-100 dark:bg-amber-900/40 rounded-lg text-amber-700 dark:text-amber-300">
+            <Clock className="w-4 h-4 animate-spin-slow" />
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+        <div className="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Not Started</p>
-            <p className="text-2xl font-extrabold text-slate-600 dark:text-slate-300 mt-1">{notStartedCount}</p>
+            <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Not Started</p>
+            <p className="text-lg md:text-xl font-bold text-slate-600 dark:text-slate-300 mt-0.5">{notStartedCount}</p>
           </div>
-          <div className="p-3 bg-slate-100 dark:bg-slate-800 rounded-xl text-slate-500 dark:text-slate-400">
-            <Calendar className="w-6 h-6" />
+          <div className="p-2 bg-slate-100 dark:bg-slate-800 rounded-lg text-slate-500 dark:text-slate-400">
+            <Calendar className="w-4 h-4" />
           </div>
         </div>
       </div>
 
       {/* Control Bar: Search & Filter Tabs */}
-      <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-col md:flex-row items-center justify-between gap-3">
         
         {/* Search */}
         <div className="relative w-full md:w-96">
@@ -375,7 +381,7 @@ export default function MALeaveTracker() {
             placeholder="Search by SEO ID, Name, or Mapping ID..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 transition-all"
+            className="w-full pl-8 pr-3 py-1.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 transition-all"
           />
           {searchQuery && (
             <button onClick={() => setSearchQuery('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300">
@@ -395,9 +401,9 @@ export default function MALeaveTracker() {
             <button
               key={tab.id}
               onClick={() => setSelectedStatus(tab.id)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
+              className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all whitespace-nowrap cursor-pointer ${
                 selectedStatus === tab.id
-                  ? 'bg-purple-600 text-white shadow-sm'
+                  ? 'bg-cyan-600 text-white font-semibold shadow-sm'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
               }`}
             >
@@ -408,7 +414,7 @@ export default function MALeaveTracker() {
       </div>
 
       {/* Data Table */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
         {loading ? (
           <div className="p-12 text-center text-slate-500 space-y-3">
             <div className="w-8 h-8 border-4 border-purple-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
@@ -424,18 +430,18 @@ export default function MALeaveTracker() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-gradient-to-r from-purple-900 to-indigo-900 text-white text-xs uppercase font-bold tracking-wider">
-                  <th className="py-3.5 px-4 rounded-tl-xl">SEO ID</th>
-                  <th className="py-3.5 px-4">ID Name</th>
-                  <th className="py-3.5 px-4">Mapping IDs</th>
-                  <th className="py-3.5 px-4">From (MM/DD/YYYY)</th>
-                  <th className="py-3.5 px-4">To (MM/DD/YYYY)</th>
-                  <th className="py-3.5 px-4">Applied</th>
-                  <th className="py-3.5 px-4">MA Status</th>
-                  <th className="py-3.5 px-4 text-right rounded-tr-xl">Actions</th>
+                <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-[11px] font-semibold uppercase tracking-wider">
+                  <th className="py-2 px-3 rounded-tl-xl">SEO ID</th>
+                  <th className="py-2 px-3">ID Name</th>
+                  <th className="py-2 px-3">Mapping IDs</th>
+                  <th className="py-2 px-3">From (MM/DD/YYYY)</th>
+                  <th className="py-2 px-3">To (MM/DD/YYYY)</th>
+                  <th className="py-2 px-3">Applied</th>
+                  <th className="py-2 px-3">MA Status</th>
+                  <th className="py-2 px-3 text-right rounded-tr-xl">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm font-medium text-slate-700 dark:text-slate-200">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200">
                 {filteredLeaves.map((record, index) => {
                   const isInlineEditing = inlineEditingId === record.id;
                   const isHighlighted = record.maStatus === 'Ongoing';
@@ -537,31 +543,31 @@ export default function MALeaveTracker() {
                             : 'bg-slate-50/50 dark:bg-slate-800/40'
                       }`}
                     >
-                      <td className="py-3.5 px-4 font-bold text-purple-950 dark:text-purple-300 font-mono text-xs">
+                      <td className="py-2 px-3 font-bold text-purple-950 dark:text-purple-300 font-mono text-xs">
                         {record.seoId}
                       </td>
-                      <td className="py-3.5 px-4 font-semibold text-slate-800 dark:text-slate-100">
+                      <td className="py-2 px-3 font-semibold text-slate-800 dark:text-slate-100">
                         {record.idName}
                       </td>
-                      <td className="py-3.5 px-4 text-slate-600 dark:text-slate-300">
+                      <td className="py-2 px-3 text-slate-600 dark:text-slate-300">
                         <span className="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold border border-slate-200 dark:border-slate-700">
                           {record.mappingIds || '-'}
                         </span>
                       </td>
-                      <td className="py-3.5 px-4 font-mono text-xs text-slate-600 dark:text-slate-400">
+                      <td className="py-2 px-3 font-mono text-xs text-slate-600 dark:text-slate-400">
                         {record.fromDate || '-'}
                       </td>
-                      <td className="py-3.5 px-4 font-mono text-xs text-slate-600 dark:text-slate-400">
+                      <td className="py-2 px-3 font-mono text-xs text-slate-600 dark:text-slate-400">
                         {record.toDate || '-'}
                       </td>
-                      <td className="py-3.5 px-4 text-xs font-semibold">
+                      <td className="py-2 px-3 text-xs font-semibold">
                         <span className={`px-2 py-0.5 rounded text-xs ${
                           record.applied === 'Done' ? 'bg-purple-100 dark:bg-purple-950/60 text-purple-800 dark:text-purple-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
                         }`}>
                           {record.applied || '-'}
                         </span>
                       </td>
-                      <td className="py-3.5 px-4">
+                      <td className="py-2 px-3">
                         <div className="flex items-center gap-2">
                           {getStatusBadge(record.maStatus)}
                           <select 
@@ -576,7 +582,7 @@ export default function MALeaveTracker() {
                           </select>
                         </div>
                       </td>
-                      <td className="py-3.5 px-4 text-right">
+                      <td className="py-2 px-3 text-right">
                         <div className="flex items-center justify-end space-x-1.5">
                           <button
                             onClick={() => handleSetGlobalNotification(record)}
@@ -591,7 +597,7 @@ export default function MALeaveTracker() {
                             className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-purple-600 dark:hover:text-purple-300 hover:bg-purple-100 dark:hover:bg-purple-900/30 rounded-lg transition-colors cursor-pointer"
                             title="Quick Inline Edit"
                           >
-                            <Edit2 className="w-4 h-4" />
+                            <Edit2 className="w-3.5 h-3.5" />
                           </button>
 
                           <button
@@ -607,7 +613,7 @@ export default function MALeaveTracker() {
                             className="p-1.5 text-slate-400 dark:text-slate-500 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/30 rounded-lg transition-colors cursor-pointer"
                             title="Delete"
                           >
-                            <Trash2 className="w-4 h-4" />
+                            <Trash2 className="w-3.5 h-3.5" />
                           </button>
                         </div>
                       </td>
@@ -623,7 +629,7 @@ export default function MALeaveTracker() {
       {/* Add / Edit Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-slate-900/60 dark:bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 animate-in fade-in zoom-in duration-200">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl max-w-md w-full p-6 shadow-2xl space-y-5 animate-in fade-in zoom-in duration-200">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
               <h3 className="text-lg font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
                 <UserCheck className="w-5 h-5 text-purple-600 dark:text-purple-400" />

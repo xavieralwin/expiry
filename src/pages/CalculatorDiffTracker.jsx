@@ -501,45 +501,50 @@ export default function CalculatorDiffTracker() {
   };
 
   return (
-    <div className="p-4 md:p-8 space-y-6 max-w-7xl mx-auto text-slate-800 dark:text-slate-100">
+    <div className="p-4 md:p-8 space-y-6 w-full text-slate-800 dark:text-slate-100">
       
       {/* Page Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
-        <div>
-          <div className="flex items-center space-x-3">
-            <div className="p-2.5 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-600 text-white shadow-md shadow-indigo-500/20">
-              <GitCompare className="w-6 h-6" />
+      <header className="flex flex-col xl:flex-row justify-between items-start xl:items-center bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-3.5 md:p-4 rounded-xl shadow-2xs gap-3">
+        <div className="flex-shrink-0 min-w-max">
+          <div className="flex items-center gap-2.5">
+            <div className="p-2 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
+              <GitCompare className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-slate-900 to-slate-700 dark:from-white dark:to-slate-300 bg-clip-text text-transparent">
-                Page Code Difference & Version Tracker
-              </h1>
-              <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                Paste page code changes, view line-by-line diffs, document reasons for modification, and manage checker approvals.
+              <div className="flex items-center gap-2">
+                <h2 className="text-base md:text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap">
+                  Page Code Difference & Version Tracker
+                </h2>
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">
+                  Codebase Diff
+                </span>
+              </div>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
+                Paste page code changes, view line-by-line diffs, document reasons, and manage checker approvals.
               </p>
             </div>
           </div>
         </div>
 
         {/* Global Action Buttons */}
-        <div className="flex items-center space-x-3 flex-wrap gap-2">
+        <div className="flex items-center space-x-2 flex-wrap gap-1.5">
           <button
             onClick={handleExportCSV}
-            className="flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/60 text-slate-700 dark:text-slate-200 text-sm font-semibold transition-all shadow-xs cursor-pointer"
+            className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/60 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-all shadow-2xs cursor-pointer"
           >
-            <Download className="w-4 h-4 text-slate-500" />
+            <Download className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
             <span>Export Audit Log</span>
           </button>
           
           <button
             onClick={handleOpenPasteModal}
-            className="flex items-center space-x-2 px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-sm font-bold shadow-md shadow-indigo-500/25 transition-all transform hover:-translate-y-0.5 cursor-pointer"
+            className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-3.5 h-3.5" />
             <span>Paste New Page Code</span>
           </button>
         </div>
-      </div>
+      </header>
 
       {error && (
         <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 flex items-center space-x-3">
@@ -557,7 +562,7 @@ export default function CalculatorDiffTracker() {
             <button
               key={calc.id}
               onClick={() => setSelectedCalcId(calc.id)}
-              className={`text-left p-4 rounded-2xl border transition-all relative overflow-hidden cursor-pointer ${
+              className={`text-left p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs transition-all relative overflow-hidden cursor-pointer ${
                 isSelected 
                   ? 'bg-gradient-to-br from-indigo-500/10 via-purple-500/5 to-transparent border-indigo-500 shadow-md ring-2 ring-indigo-500/20 dark:border-indigo-400' 
                   : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-xs'
@@ -568,12 +573,12 @@ export default function CalculatorDiffTracker() {
                   Page {idx + 1}
                 </span>
                 {hasPending && (
-                  <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-700 animate-pulse">
+                  <span className="px-2 py-0.5 text-xs font-bold rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-700 animate-pulse">
                     Review Needed
                   </span>
                 )}
               </div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white truncate">
+              <h3 className="text-xs font-bold text-slate-900 dark:text-white truncate">
                 {calc.name}
               </h3>
               <div className="flex items-center justify-between mt-3 text-xs text-slate-500 dark:text-slate-400">
@@ -597,7 +602,7 @@ export default function CalculatorDiffTracker() {
             setPageCreateError('');
             setIsAddPageModalOpen(true);
           }}
-          className="p-4 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-purple-500 dark:hover:border-purple-400 bg-white/40 dark:bg-slate-900/40 hover:bg-purple-50/50 dark:hover:bg-purple-950/20 transition-all flex flex-col items-center justify-center text-center group cursor-pointer min-h-[105px]"
+          className="p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-purple-500 dark:hover:border-purple-400 bg-white/40 dark:bg-slate-900/40 hover:bg-purple-50/50 dark:hover:bg-purple-950/20 transition-all flex flex-col items-center justify-center text-center group cursor-pointer min-h-[105px]"
         >
           <div className="w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-950 text-purple-600 dark:text-purple-400 flex items-center justify-center mb-1 group-hover:scale-110 transition-transform">
             <Plus className="w-4 h-4" />
@@ -605,12 +610,12 @@ export default function CalculatorDiffTracker() {
           <span className="text-xs font-bold text-slate-700 dark:text-slate-300 group-hover:text-purple-600">
             + Add New Page
           </span>
-          <span className="text-[10px] text-slate-400">Track another AEM page</span>
+          <span className="text-xs text-slate-400">Track another AEM page</span>
         </button>
       </div>
 
       {/* Page Header & Rename Bar */}
-      <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-3">
         {isEditingCalcName ? (
           <div className="flex-1 flex flex-col sm:flex-row items-start sm:items-center gap-3">
             <input
@@ -646,7 +651,7 @@ export default function CalculatorDiffTracker() {
           <div className="flex items-center space-x-3">
             <div>
               <div className="flex items-center space-x-2">
-                <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+                <h2 className="text-base font-bold text-slate-900 dark:text-white">
                   {activeCalculator.name}
                 </h2>
                 <button
@@ -692,8 +697,8 @@ export default function CalculatorDiffTracker() {
 
       {/* Main Diff & Review Workspace */}
       {versions.length === 0 ? (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-12 text-center shadow-xs">
-          <div className="w-16 h-16 mx-auto rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 flex items-center justify-center text-indigo-600 dark:text-indigo-400 mb-4">
+        <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-12 text-center shadow-xs">
+          <div className="w-16 h-16 mx-auto rounded-xl bg-indigo-50 dark:bg-indigo-950/60 flex items-center justify-center text-indigo-600 dark:text-indigo-400 mb-4">
             <Code2 className="w-8 h-8" />
           </div>
           <h3 className="text-lg font-bold text-slate-900 dark:text-white">
@@ -714,7 +719,7 @@ export default function CalculatorDiffTracker() {
         <div className="space-y-6">
           
           {/* Version Selector & Diff Controls Bar */}
-          <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs border-slate-200 dark:border-slate-800 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             
             {/* Version Pickers */}
             <div className="flex flex-wrap items-center gap-3">
@@ -802,7 +807,7 @@ export default function CalculatorDiffTracker() {
 
           {/* Reason for Modification & Metadata Banner */}
           {targetVersionData && (
-            <div className="bg-gradient-to-r from-purple-900/10 via-indigo-900/10 to-slate-900/5 dark:from-purple-950/40 dark:via-indigo-950/30 dark:to-slate-900/40 border-l-4 border-l-purple-600 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
+            <div className="bg-gradient-to-r from-purple-900/10 via-indigo-900/10 to-slate-900/5 dark:from-purple-950/40 dark:via-indigo-950/30 dark:to-slate-900/40 border-l-4 border-l-purple-600 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center space-x-2">
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-purple-600 text-white shadow-xs">
@@ -824,7 +829,7 @@ export default function CalculatorDiffTracker() {
                     </>
                   )}
                   <span className="text-slate-300 dark:text-slate-700">•</span>
-                  <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                  <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                     {targetVersionData.environment || 'Production'}
                   </span>
                 </div>
@@ -864,13 +869,13 @@ export default function CalculatorDiffTracker() {
           )}
 
           {/* Visual Difference Viewer */}
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
+          <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
             <div className="px-4 py-3 bg-slate-100/80 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between text-xs font-mono font-bold text-slate-600 dark:text-slate-300">
               <div className="flex items-center space-x-2">
                 <FileCode className="w-4 h-4 text-indigo-500" />
                 <span>Code Difference ({diffViewMode === 'sideBySide' ? 'Split Side-by-Side' : 'Unified Lines'})</span>
               </div>
-              <div className="text-[11px] text-slate-400">
+              <div className="text-xs text-slate-400">
                 {diffResult.stats.additions + diffResult.stats.deletions === 0 
                   ? 'No changes between selected versions'
                   : `${diffResult.stats.additions} additions, ${diffResult.stats.deletions} deletions`}
@@ -888,7 +893,7 @@ export default function CalculatorDiffTracker() {
               <div className="overflow-x-auto max-h-[600px] overflow-y-auto">
                 <table className="w-full text-xs font-mono border-collapse">
                   <thead>
-                    <tr className="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-[11px] text-slate-400 uppercase tracking-wider sticky top-0 z-10">
+                    <tr className="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-xs text-slate-400 uppercase tracking-wider sticky top-0 z-10">
                       <th className="w-12 py-2 px-2 text-right border-r border-slate-200 dark:border-slate-800">#</th>
                       <th className="w-1/2 py-2 px-3 text-left border-r border-slate-200 dark:border-slate-800">
                         {baseVersionData ? `${baseVersionData.versionTag} (Previous)` : 'Baseline'}
@@ -944,7 +949,7 @@ export default function CalculatorDiffTracker() {
               <div className="overflow-x-auto max-h-[600px] overflow-y-auto">
                 <table className="w-full text-xs font-mono border-collapse">
                   <thead>
-                    <tr className="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-[11px] text-slate-400 uppercase tracking-wider sticky top-0 z-10">
+                    <tr className="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-xs text-slate-400 uppercase tracking-wider sticky top-0 z-10">
                       <th className="w-12 py-2 px-2 text-right border-r border-slate-200 dark:border-slate-800">Old</th>
                       <th className="w-12 py-2 px-2 text-right border-r border-slate-200 dark:border-slate-800">New</th>
                       <th className="w-8 py-2 text-center border-r border-slate-200 dark:border-slate-800">+/-</th>
@@ -992,7 +997,7 @@ export default function CalculatorDiffTracker() {
 
           {/* Checker / Reviewer Comments Panel */}
           {targetVersionData && (
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs space-y-4">
+            <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs space-y-4">
               <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
                 <div className="flex items-center space-x-2">
                   <ShieldCheck className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
@@ -1071,7 +1076,7 @@ export default function CalculatorDiffTracker() {
           )}
 
           {/* Complete Version History Table */}
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
+          <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
             <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <div className="flex items-center space-x-2">
                 <Clock className="w-4 h-4 text-slate-500" />
@@ -1084,7 +1089,7 @@ export default function CalculatorDiffTracker() {
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                <thead className="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-500 uppercase tracking-wider">
                   <tr>
                     <th className="py-3 px-4">Version</th>
                     <th className="py-3 px-4">Date</th>
@@ -1132,7 +1137,7 @@ export default function CalculatorDiffTracker() {
                           <span className="text-rose-600 font-bold">-{ver.linesRemoved || 0}</span>
                         </td>
                         <td className="py-3 px-4 whitespace-nowrap">
-                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                          <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${
                             ver.status === 'Approved'
                               ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
                               : ver.status === 'Changes Requested'
@@ -1208,7 +1213,7 @@ export default function CalculatorDiffTracker() {
             <form onSubmit={handleSubmitNewVersion} className="space-y-4">
               
               {/* Auto-Updated Version Tag Section */}
-              <div className="bg-gradient-to-r from-purple-500/5 via-indigo-500/5 to-slate-500/5 dark:from-purple-950/20 dark:via-indigo-950/20 dark:to-slate-900/40 p-4 rounded-2xl border border-purple-200/70 dark:border-purple-800/60 space-y-3">
+              <div className="bg-gradient-to-r from-purple-500/5 via-indigo-500/5 to-slate-500/5 dark:from-purple-950/20 dark:via-indigo-950/20 dark:to-slate-900/40 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs border-purple-200/70 dark:border-purple-800/60 space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <div className="flex items-center space-x-2">
@@ -1216,11 +1221,11 @@ export default function CalculatorDiffTracker() {
                         <Zap className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
                         <span>Version Tag</span>
                       </label>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
+                      <span className="px-2 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
                         ⚡ Auto-Updates Automatically
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                       Automatically calculated from base version <strong className="font-mono text-purple-600 dark:text-purple-400 font-bold">{currentBaseTag || 'None'}</strong>. Select an increment type or type a custom tag.
                     </p>
                   </div>
@@ -1245,7 +1250,7 @@ export default function CalculatorDiffTracker() {
                           setFormVersionBump('patch');
                           setFormVersionTag(autoSuggestions.patch);
                         }}
-                        className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline px-2.5 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 cursor-pointer"
+                        className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline px-2.5 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 cursor-pointer"
                       >
                         Reset to Auto
                       </button>
@@ -1255,7 +1260,7 @@ export default function CalculatorDiffTracker() {
 
                 {/* Auto-Increment Type Selection Pills */}
                 <div className="flex items-center gap-2 flex-wrap pt-1 border-t border-purple-100 dark:border-purple-900/40">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1">Auto-Increment:</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Auto-Increment:</span>
 
                   <button
                     type="button"
@@ -1271,7 +1276,7 @@ export default function CalculatorDiffTracker() {
                   >
                     <Zap className="w-3 h-3 text-amber-300" />
                     <span>Patch: {autoSuggestions.patch}</span>
-                    <span className="text-[10px] font-normal opacity-80">(Bug fix / tweak)</span>
+                    <span className="text-xs font-normal opacity-80">(Bug fix / tweak)</span>
                   </button>
 
                   <button
@@ -1287,7 +1292,7 @@ export default function CalculatorDiffTracker() {
                     }`}
                   >
                     <span>Minor: {autoSuggestions.minor}</span>
-                    <span className="text-[10px] font-normal opacity-80">(Formula / logic update)</span>
+                    <span className="text-xs font-normal opacity-80">(Formula / logic update)</span>
                   </button>
 
                   <button
@@ -1303,7 +1308,7 @@ export default function CalculatorDiffTracker() {
                     }`}
                   >
                     <span>Major: {autoSuggestions.major}</span>
-                    <span className="text-[10px] font-normal opacity-80">(Major release)</span>
+                    <span className="text-xs font-normal opacity-80">(Major release)</span>
                   </button>
                 </div>
               </div>
@@ -1398,7 +1403,7 @@ export default function CalculatorDiffTracker() {
                   <label className="block text-xs font-bold text-slate-600 dark:text-slate-300">
                     Paste Full Page Code <span className="text-rose-500">*</span>
                   </label>
-                  <span className="text-[10px] text-slate-400 font-mono">
+                  <span className="text-xs text-slate-400 font-mono">
                     {formCodeContent ? `${formCodeContent.split(/\r?\n/).length} lines` : '0 lines'}
                   </span>
                 </div>

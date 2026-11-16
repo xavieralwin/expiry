@@ -1,18 +1,18 @@
 import React, { useState, useEffect, useMemo, Fragment } from 'react';
-import { 
-  TableProperties, 
-  RefreshCw, 
-  Search, 
-  Download, 
-  ChevronRight, 
-  ChevronDown, 
-  Users, 
-  CheckCircle2, 
-  FolderGit2, 
-  Calendar, 
-  Layers, 
-  TrendingUp, 
-  Filter, 
+import {
+  TableProperties,
+  RefreshCw,
+  Search,
+  Download,
+  ChevronRight,
+  ChevronDown,
+  Users,
+  CheckCircle2,
+  FolderGit2,
+  Calendar,
+  Layers,
+  TrendingUp,
+  Filter,
   ExternalLink,
   PieChart,
   BarChart3,
@@ -425,7 +425,7 @@ export default function ResourceTracker() {
     // Filter by Search Query
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
-      list = list.filter(item => 
+      list = list.filter(item =>
         item.searchCorpus.includes(q) ||
         item.resourceStr.toLowerCase().includes(q) ||
         item.envStr.toLowerCase().includes(q) ||
@@ -493,7 +493,7 @@ export default function ResourceTracker() {
         };
       }
       monthsData[mon].byTaskType[taskType].total += count;
-      monthsData[mon].byTaskType[taskType].byWeek[wk] = 
+      monthsData[mon].byTaskType[taskType].byWeek[wk] =
         (monthsData[mon].byTaskType[taskType].byWeek[wk] || 0) + count;
 
       if (weeks.includes(wk)) {
@@ -695,7 +695,7 @@ export default function ResourceTracker() {
   const handleExportCsv = () => {
     trackButtonClick(`Tracker - Export ${activeTab}`);
     let csvContent = '';
-    
+
     if (activeTab === 'resource') {
       const headers = ['Resource', 'Environment', ...view1Data.dates, 'Grand Total'];
       const rows = [];
@@ -724,7 +724,7 @@ export default function ResourceTracker() {
       const subLabel = envSubViewBy === 'resources' ? 'Team Member' : 'Task Type';
       const headers = ['Environment', subLabel, ...cols, 'Grand Total'];
       const rows = [];
-      
+
       view4Data.filteredEnvironments.forEach(env => {
         const envRow = [
           `"${env.name}"`,
@@ -767,25 +767,30 @@ export default function ResourceTracker() {
   };
 
   return (
-    <div className="p-4 md:p-8 space-y-6 max-w-7xl mx-auto">
-      
+    <div className="p-4 sm:p-6 md:p-8 w-full space-y-6">
+
       {/* Top Header & Live Sync Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 transition-colors">
-        <div className="space-y-1">
-          <div className="flex items-center gap-3">
-            <div className="p-2.5 bg-indigo-50 dark:bg-indigo-950/60 rounded-xl text-indigo-600 dark:text-indigo-400">
-              <TableProperties className="w-6 h-6" />
+      <header className="flex flex-col xl:flex-row justify-between items-start xl:items-center bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-3.5 md:p-4 rounded-xl shadow-2xs gap-3">
+        <div className="flex-shrink-0 min-w-max">
+          <div className="flex items-center gap-2.5">
+            <div className="p-2 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
+              <TableProperties className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
-                WMR Tracker
-              </h1>
-              <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 flex items-center gap-2 mt-0.5">
+              <div className="flex items-center gap-2">
+                <h2 className="text-base md:text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap">
+                  BAU & MOE Tracker
+                </h2>
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">
+                  Live Sheets Sync
+                </span>
+              </div>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap flex items-center gap-1.5">
                 <span>Directly synced with Google Sheets</span>
                 <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                 <span>
-                  {lastSynced 
-                    ? `Last synced: ${new Date(lastSynced).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}` 
+                  {lastSynced
+                    ? `Last synced: ${new Date(lastSynced).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`
                     : 'Loading...'}
                 </span>
               </p>
@@ -793,94 +798,98 @@ export default function ResourceTracker() {
           </div>
         </div>
 
-        {/* Header Action Buttons */}
-        <div className="flex items-center gap-2.5 flex-wrap">
-          <button
-            onClick={handleSync}
-            disabled={syncing || loading}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-all shadow-sm hover:shadow disabled:opacity-50 cursor-pointer"
-          >
-            <RefreshCw className={`w-4 h-4 ${syncing ? 'animate-spin' : ''}`} />
-            <span>{syncing ? 'Syncing...' : 'Sync Now'}</span>
-          </button>
+        <div className="flex flex-col md:flex-row items-stretch md:items-center flex-wrap gap-2.5 w-full xl:justify-end xl:w-auto">
+          <div className="grid grid-cols-2 md:flex md:flex-row gap-2 w-full md:w-auto">
+            <button
+              onClick={handleSync}
+              disabled={syncing || loading}
+              className="bg-cyan-600 hover:bg-cyan-700 text-white px-3 py-1.5 rounded-lg font-semibold shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer text-xs disabled:opacity-50"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${syncing ? 'animate-spin' : ''}`} />
+              <span>{syncing ? 'Syncing...' : 'Sync Now'}</span>
+            </button>
 
-          <button
-            onClick={handleExportCsv}
-            disabled={loading}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm transition-all border border-slate-200 dark:border-slate-700 cursor-pointer"
-          >
-            <Download className="w-4 h-4" />
-            <span>Export CSV</span>
-          </button>
+            <button
+              onClick={handleExportCsv}
+              disabled={loading}
+              className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/60 text-slate-700 dark:text-slate-200 px-3 py-1.5 rounded-lg font-semibold shadow-2xs transition-all flex items-center justify-center gap-1.5 cursor-pointer text-xs"
+            >
+              <Download className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
+              <span>CSV</span>
+            </button>
+
+            <div className="bg-cyan-500/10 text-cyan-800 dark:text-cyan-300 border border-cyan-500/20 px-3 py-1.5 rounded-lg font-bold shadow-2xs col-span-2 md:col-auto flex justify-center items-center text-xs">
+              {kpis.totalChanges.toLocaleString()} Changes
+            </div>
+          </div>
         </div>
-      </div>
+      </header>
 
       {/* KPI Summary Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4">
-          <div className="p-3 bg-violet-50 dark:bg-violet-950/50 rounded-xl text-violet-600 dark:text-violet-400">
-            <TrendingUp className="w-6 h-6" />
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div className="bg-white dark:bg-slate-900 rounded-xl p-3.5 border border-slate-200/80 dark:border-slate-800 shadow-2xs flex items-center gap-3">
+          <div className="p-2 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
+            <TrendingUp className="w-4 h-4" />
           </div>
           <div>
-            <div className="text-2xl font-bold text-slate-800 dark:text-slate-100">
+            <div className="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100">
               {kpis.totalChanges.toLocaleString()}
             </div>
-            <div className="text-xs text-slate-500 dark:text-slate-400">
+            <div className="text-[11px] text-slate-500 dark:text-slate-400">
               {selectedMonth === 'ALL' ? 'Total Changes (All Months)' : `Total Changes (${selectedMonth})`}
             </div>
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4">
-          <div className="p-3 bg-blue-50 dark:bg-blue-950/50 rounded-xl text-blue-600 dark:text-blue-400">
-            <FolderGit2 className="w-6 h-6" />
+        <div className="bg-white dark:bg-slate-900 rounded-xl p-3.5 border border-slate-200/80 dark:border-slate-800 shadow-2xs flex items-center gap-3">
+          <div className="p-2 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+            <FolderGit2 className="w-4 h-4" />
           </div>
           <div>
-            <div className="text-2xl font-bold text-slate-800 dark:text-slate-100">
+            <div className="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100">
               {kpis.uniqueWmrs}
             </div>
-            <div className="text-xs text-slate-500 dark:text-slate-400">Unique WMR Requests</div>
+            <div className="text-[11px] text-slate-500 dark:text-slate-400">Unique WMR Requests</div>
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4">
-          <div className="p-3 bg-amber-50 dark:bg-amber-950/50 rounded-xl text-amber-600 dark:text-amber-400">
-            <Users className="w-6 h-6" />
+        <div className="bg-white dark:bg-slate-900 rounded-xl p-3.5 border border-slate-200/80 dark:border-slate-800 shadow-2xs flex items-center gap-3">
+          <div className="p-2 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+            <Users className="w-4 h-4" />
           </div>
           <div>
-            <div className="text-2xl font-bold text-slate-800 dark:text-slate-100">
+            <div className="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100">
               {kpis.activeStaff}
             </div>
-            <div className="text-xs text-slate-500 dark:text-slate-400">Active Team Members</div>
+            <div className="text-[11px] text-slate-500 dark:text-slate-400">Active Team Members</div>
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4">
-          <div className="p-3 bg-emerald-50 dark:bg-emerald-950/50 rounded-xl text-emerald-600 dark:text-emerald-400">
-            <CheckCircle2 className="w-6 h-6" />
+        <div className="bg-white dark:bg-slate-900 rounded-xl p-3.5 border border-slate-200/80 dark:border-slate-800 shadow-2xs flex items-center gap-3">
+          <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+            <CheckCircle2 className="w-4 h-4" />
           </div>
           <div>
-            <div className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">
+            <div className="text-lg md:text-xl font-bold text-emerald-600 dark:text-emerald-400">
               {kpis.ftrRate}%
             </div>
-            <div className="text-xs text-slate-500 dark:text-slate-400">First-Time-Right (FTR) Quality</div>
+            <div className="text-[11px] text-slate-500 dark:text-slate-400">First-Time-Right (FTR) Quality</div>
           </div>
         </div>
       </div>
 
       {/* Main Tab Navigation & Filter Bar */}
-      <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-        
+      <div className="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-3">
+
         {/* Navigation Tabs */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800/80 pb-2.5">
           <div className="flex items-center flex-wrap gap-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl w-full sm:w-auto">
             <button
               onClick={() => { setActiveTab('resource'); setWmrPage(1); }}
-              className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer ${
-                activeTab === 'resource'
-                  ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm'
+              className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-3 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${activeTab === 'resource'
+                  ? 'bg-white dark:bg-slate-700 text-cyan-600 dark:text-cyan-400 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
+                }`}
             >
               <Users className="w-4 h-4" />
               <span>1. Resource Daily Changes</span>
@@ -888,11 +897,10 @@ export default function ResourceTracker() {
 
             <button
               onClick={() => { setActiveTab('wmr'); setWmrPage(1); }}
-              className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer ${
-                activeTab === 'wmr'
-                  ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm'
+              className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-3 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${activeTab === 'wmr'
+                  ? 'bg-white dark:bg-slate-700 text-cyan-600 dark:text-cyan-400 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
+                }`}
             >
               <FolderGit2 className="w-4 h-4" />
               <span>2. WMR Breakdown</span>
@@ -900,11 +908,10 @@ export default function ResourceTracker() {
 
             <button
               onClick={() => { setActiveTab('weekly'); setWmrPage(1); }}
-              className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer ${
-                activeTab === 'weekly'
-                  ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm'
+              className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-3 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${activeTab === 'weekly'
+                  ? 'bg-white dark:bg-slate-700 text-cyan-600 dark:text-cyan-400 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
+                }`}
             >
               <Calendar className="w-4 h-4" />
               <span>3. Weekly Changes</span>
@@ -912,11 +919,10 @@ export default function ResourceTracker() {
 
             <button
               onClick={() => { setActiveTab('environment'); setWmrPage(1); }}
-              className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer ${
-                activeTab === 'environment'
-                  ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm'
+              className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-3 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${activeTab === 'environment'
+                  ? 'bg-white dark:bg-slate-700 text-cyan-600 dark:text-cyan-400 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
+                }`}
             >
               <Layers className="w-4 h-4" />
               <span>4. Environment Breakdown</span>
@@ -931,7 +937,7 @@ export default function ResourceTracker() {
             <select
               value={selectedMonth}
               onChange={(e) => { setSelectedMonth(e.target.value); setWmrPage(1); }}
-              className="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+              className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-medium text-xs focus:outline-none focus:ring-2 focus:ring-cyan-500 cursor-pointer"
             >
               <option value="ALL">All Months</option>
               {availableMonths.map(m => (
@@ -951,7 +957,7 @@ export default function ResourceTracker() {
               <select
                 value={selectedResource}
                 onChange={(e) => setSelectedResource(e.target.value)}
-                className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+                className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-medium text-xs focus:outline-none focus:ring-2 focus:ring-cyan-500 cursor-pointer"
               >
                 <option value="ALL">All Resources (Team Total View)</option>
                 {availableResources.map(r => (
@@ -974,7 +980,7 @@ export default function ResourceTracker() {
                 value={searchQuery}
                 onChange={(e) => { setSearchQuery(e.target.value); setWmrPage(1); }}
                 placeholder="Search WMR, GCPC, Resource..."
-                className="w-full pl-9 pr-4 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500"
               />
             </div>
             <div className="flex items-center gap-2 text-xs text-slate-500">
@@ -984,11 +990,10 @@ export default function ResourceTracker() {
                   if (wmrSortField === 'changes') setWmrSortAsc(!wmrSortAsc);
                   else { setWmrSortField('changes'); setWmrSortAsc(false); }
                 }}
-                className={`px-2.5 py-1 rounded-lg border text-xs font-semibold cursor-pointer ${
-                  wmrSortField === 'changes'
-                    ? 'bg-indigo-50 dark:bg-indigo-950/60 border-indigo-300 text-indigo-600 dark:text-indigo-400'
+                className={`px-2.5 py-1 rounded-lg border text-xs font-semibold cursor-pointer ${wmrSortField === 'changes'
+                    ? 'bg-cyan-50 dark:bg-cyan-950/60 border-cyan-300 text-cyan-700 dark:text-cyan-300'
                     : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'
-                }`}
+                  }`}
               >
                 Changes Count {wmrSortField === 'changes' ? (wmrSortAsc ? '↑' : '↓') : ''}
               </button>
@@ -997,11 +1002,10 @@ export default function ResourceTracker() {
                   if (wmrSortField === 'iterations') setWmrSortAsc(!wmrSortAsc);
                   else { setWmrSortField('iterations'); setWmrSortAsc(false); }
                 }}
-                className={`px-2.5 py-1 rounded-lg border text-xs font-semibold cursor-pointer ${
-                  wmrSortField === 'iterations'
-                    ? 'bg-indigo-50 dark:bg-indigo-950/60 border-indigo-300 text-indigo-600 dark:text-indigo-400'
+                className={`px-2.5 py-1 rounded-lg border text-xs font-semibold cursor-pointer ${wmrSortField === 'iterations'
+                    ? 'bg-cyan-50 dark:bg-cyan-950/60 border-cyan-300 text-cyan-700 dark:text-cyan-300'
                     : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'
-                }`}
+                  }`}
               >
                 Iterations {wmrSortField === 'iterations' ? (wmrSortAsc ? '↑' : '↓') : ''}
               </button>
@@ -1021,7 +1025,7 @@ export default function ResourceTracker() {
                 <select
                   value={selectedEnvFilter}
                   onChange={(e) => setSelectedEnvFilter(e.target.value)}
-                  className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-medium text-xs md:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-medium text-xs md:text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 cursor-pointer"
                 >
                   <option value="ALL">All Environments (AEM, ICMS, Drupal, MOE)</option>
                   {availableEnvironments.map(name => (
@@ -1037,21 +1041,19 @@ export default function ResourceTracker() {
                 <div className="inline-flex p-0.5 bg-slate-100 dark:bg-slate-800 rounded-lg text-xs font-medium">
                   <button
                     onClick={() => setEnvSubViewBy('taskTypes')}
-                    className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
-                      envSubViewBy === 'taskTypes'
-                        ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 font-bold shadow-xs'
+                    className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${envSubViewBy === 'taskTypes'
+                        ? 'bg-white dark:bg-slate-700 text-cyan-600 dark:text-cyan-400 font-bold shadow-xs'
                         : 'text-slate-500 dark:text-slate-400 hover:text-slate-800'
-                    }`}
+                      }`}
                   >
                     Task Type
                   </button>
                   <button
                     onClick={() => setEnvSubViewBy('resources')}
-                    className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
-                      envSubViewBy === 'resources'
-                        ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 font-bold shadow-xs'
+                    className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${envSubViewBy === 'resources'
+                        ? 'bg-white dark:bg-slate-700 text-cyan-600 dark:text-cyan-400 font-bold shadow-xs'
                         : 'text-slate-500 dark:text-slate-400 hover:text-slate-800'
-                    }`}
+                      }`}
                   >
                     Team Members
                   </button>
@@ -1064,21 +1066,19 @@ export default function ResourceTracker() {
               <div className="flex items-center gap-1.5 p-0.5 bg-slate-100 dark:bg-slate-800 rounded-lg text-xs font-medium">
                 <button
                   onClick={() => setEnvTimeView('daily')}
-                  className={`px-3 py-1 rounded-md transition-all cursor-pointer ${
-                    envTimeView === 'daily'
-                      ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 font-bold shadow-xs'
+                  className={`px-3 py-1 rounded-md transition-all cursor-pointer ${envTimeView === 'daily'
+                      ? 'bg-white dark:bg-slate-700 text-cyan-600 dark:text-cyan-400 font-bold shadow-xs'
                       : 'text-slate-500 dark:text-slate-400 hover:text-slate-800'
-                  }`}
+                    }`}
                 >
                   Daily Dates
                 </button>
                 <button
                   onClick={() => setEnvTimeView('weekly')}
-                  className={`px-3 py-1 rounded-md transition-all cursor-pointer ${
-                    envTimeView === 'weekly'
-                      ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 font-bold shadow-xs'
+                  className={`px-3 py-1 rounded-md transition-all cursor-pointer ${envTimeView === 'weekly'
+                      ? 'bg-white dark:bg-slate-700 text-cyan-600 dark:text-cyan-400 font-bold shadow-xs'
                       : 'text-slate-500 dark:text-slate-400 hover:text-slate-800'
-                  }`}
+                    }`}
                 >
                   Weekly Matrix
                 </button>
@@ -1127,23 +1127,23 @@ export default function ResourceTracker() {
           {activeTab === 'resource' && (
             <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
               <div className="overflow-x-auto">
-                <table className="w-full text-sm text-left border-collapse">
+                <table className="w-full text-xs text-left border-collapse">
                   <thead>
-                    <tr className="bg-slate-800 text-white dark:bg-indigo-950 dark:text-indigo-100 border-b border-slate-700">
-                      <th className="py-3 px-4 font-bold text-xs uppercase tracking-wider sticky left-0 z-10 bg-slate-800 dark:bg-indigo-950 min-w-[220px]">
+                    <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">
+                      <th className="py-2.5 px-3 font-bold text-xs uppercase tracking-wider sticky left-0 z-10 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold min-w-[220px]">
                         Resource Name / Environment
                       </th>
                       {view1Data.dates.map(date => (
-                        <th key={date} className="py-3 px-3 font-semibold text-xs text-right whitespace-nowrap min-w-[90px]">
+                        <th key={date} className="py-2.5 px-2.5 font-semibold text-xs text-right whitespace-nowrap min-w-[90px]">
                           {date}
                         </th>
                       ))}
-                      <th className="py-3 px-4 font-bold text-xs uppercase tracking-wider text-right bg-slate-900 dark:bg-indigo-900 min-w-[110px]">
+                      <th className="py-2.5 px-3 font-bold text-xs uppercase tracking-wider text-right bg-slate-100/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold min-w-[110px]">
                         Grand Total
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
                     {view1Data.resources.length === 0 ? (
                       <tr>
                         <td colSpan={view1Data.dates.length + 2} className="py-8 text-center text-slate-400">
@@ -1159,11 +1159,11 @@ export default function ResourceTracker() {
                         return (
                           <Fragment key={res.name}>
                             {/* Main Resource Row */}
-                            <tr className="hover:bg-indigo-50/40 dark:hover:bg-slate-800/60 transition-colors group font-semibold text-slate-800 dark:text-slate-100">
-                              <td className="py-3 px-4 sticky left-0 z-10 bg-white dark:bg-slate-900 group-hover:bg-indigo-50/40 dark:group-hover:bg-slate-800/60 flex items-center gap-2">
+                            <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors group font-semibold text-slate-800 dark:text-slate-100">
+                              <td className="py-2.5 px-3 sticky left-0 z-10 bg-white dark:bg-slate-900 group-hover:bg-slate-50 dark:group-hover:bg-slate-800/40 flex items-center gap-2">
                                 <button
                                   onClick={() => toggleExpandResource(res.name)}
-                                  className="p-1 rounded-md hover:bg-slate-200 dark:hover:bg-slate-700 text-indigo-600 dark:text-indigo-400 transition-colors cursor-pointer"
+                                  className="p-1 rounded-md hover:bg-slate-200 dark:hover:bg-slate-700 text-cyan-700 dark:text-cyan-400 transition-colors cursor-pointer"
                                   title="Expand Environment breakdown"
                                 >
                                   {isExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
@@ -1174,7 +1174,7 @@ export default function ResourceTracker() {
                               {view1Data.dates.map(date => {
                                 const val = res.byDate[date];
                                 return (
-                                  <td key={date} className="py-3 px-3 text-right font-medium">
+                                  <td key={date} className="py-2.5 px-2.5 text-right font-medium">
                                     {val ? (
                                       <span className="text-slate-800 dark:text-slate-200">{formatCount(val)}</span>
                                     ) : (
@@ -1184,7 +1184,7 @@ export default function ResourceTracker() {
                                 );
                               })}
 
-                              <td className="py-3 px-4 text-right font-bold text-indigo-600 dark:text-indigo-400 bg-slate-50/60 dark:bg-slate-800/30">
+                              <td className="py-2.5 px-3 text-right font-bold text-cyan-700 dark:text-cyan-400 bg-slate-50/60 dark:bg-slate-800/30">
                                 {formatCount(res.total)}
                               </td>
                             </tr>
@@ -1225,7 +1225,7 @@ export default function ResourceTracker() {
                   </tbody>
                   {/* Summary Grand Total Footer */}
                   <tfoot>
-                    <tr className="bg-slate-100 dark:bg-slate-800/80 font-bold text-slate-900 dark:text-slate-100 border-t-2 border-slate-300 dark:border-slate-700">
+                    <tr className="bg-slate-50 dark:bg-slate-800/70 font-bold text-slate-900 dark:text-slate-100 border-t-2 border-slate-200 dark:border-slate-700 text-xs">
                       <td className="py-3.5 px-4 sticky left-0 z-10 bg-slate-100 dark:bg-slate-800/80 text-sm">
                         Grand Total
                       </td>
@@ -1234,7 +1234,7 @@ export default function ResourceTracker() {
                           {formatCount(view1Data.dateGrandTotals[date])}
                         </td>
                       ))}
-                      <td className="py-3.5 px-4 text-right text-base text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/50">
+                      <td className="py-3.5 px-4 text-right text-base text-cyan-800 dark:text-cyan-300 bg-cyan-500/10 dark:bg-cyan-950/50">
                         {formatCount(view1Data.overallGrandTotal)}
                       </td>
                     </tr>
@@ -1250,30 +1250,30 @@ export default function ResourceTracker() {
           {activeTab === 'wmr' && (
             <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden space-y-4">
               <div className="overflow-x-auto">
-                <table className="w-full text-sm text-left border-collapse">
+                <table className="w-full text-xs text-left border-collapse">
                   <thead>
-                    <tr className="bg-slate-800 text-white dark:bg-indigo-950 dark:text-indigo-100 border-b border-slate-700">
-                      <th className="py-3 px-4 font-bold text-xs uppercase tracking-wider min-w-[260px]">
+                    <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">
+                      <th className="py-2.5 px-3 font-bold text-xs uppercase tracking-wider min-w-[260px]">
                         WMR Request
                       </th>
-                      <th className="py-3 px-3 font-semibold text-xs uppercase tracking-wider min-w-[140px]">
+                      <th className="py-2.5 px-2.5 font-semibold text-xs uppercase tracking-wider min-w-[140px]">
                         Resource(s)
                       </th>
-                      <th className="py-3 px-3 font-semibold text-xs uppercase tracking-wider min-w-[120px]">
+                      <th className="py-2.5 px-2.5 font-semibold text-xs uppercase tracking-wider min-w-[120px]">
                         Environment
                       </th>
-                      <th className="py-3 px-3 font-semibold text-xs uppercase tracking-wider min-w-[110px]">
+                      <th className="py-2.5 px-2.5 font-semibold text-xs uppercase tracking-wider min-w-[110px]">
                         Category
                       </th>
-                      <th className="py-3 px-3 font-bold text-xs uppercase tracking-wider text-right min-w-[130px]">
+                      <th className="py-2.5 px-2.5 font-bold text-xs uppercase tracking-wider text-right min-w-[130px]">
                         SUM of Iteration Count
                       </th>
-                      <th className="py-3 px-4 font-bold text-xs uppercase tracking-wider text-right min-w-[140px] bg-slate-900 dark:bg-indigo-900">
+                      <th className="py-2.5 px-3 font-bold text-xs uppercase tracking-wider text-right min-w-[140px] bg-slate-100/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">
                         SUM of Changes Count
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
                     {paginatedWmrList.length === 0 ? (
                       <tr>
                         <td colSpan={6} className="py-8 text-center text-slate-400">
@@ -1283,37 +1283,36 @@ export default function ResourceTracker() {
                     ) : (
                       paginatedWmrList.map(item => (
                         <tr key={item.wmr} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-                          <td className="py-3 px-4 font-semibold text-slate-800 dark:text-slate-100">
+                          <td className="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-100">
                             <div className="flex flex-col">
                               <span className="font-bold text-slate-900 dark:text-slate-100">{item.wmr}</span>
                               {item.subtitle && (
-                                <span className="text-[11px] text-slate-500 dark:text-slate-400 font-normal line-clamp-1" title={item.subtitle}>
+                                <span className="text-xs text-slate-500 dark:text-slate-400 font-normal line-clamp-1" title={item.subtitle}>
                                   {item.subtitle}
                                 </span>
                               )}
                             </div>
                           </td>
-                          <td className="py-3 px-3 text-xs text-slate-600 dark:text-slate-300">
+                          <td className="py-2.5 px-2.5 text-xs text-slate-600 dark:text-slate-300">
                             {item.resourceStr || '-'}
                           </td>
-                          <td className="py-3 px-3 text-xs">
+                          <td className="py-2.5 px-2.5 text-xs">
                             <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 font-medium text-slate-700 dark:text-slate-300">
                               {item.envStr || '-'}
                             </span>
                           </td>
-                          <td className="py-3 px-3 text-xs text-slate-500">
+                          <td className="py-2.5 px-2.5 text-xs text-slate-500">
                             {item.catStr || '-'}
                           </td>
-                          <td className="py-3 px-3 text-right">
-                            <span className={`px-2 py-0.5 rounded-full font-bold text-xs ${
-                              item.sumIterations > 0
+                          <td className="py-2.5 px-2.5 text-right">
+                            <span className={`px-2 py-0.5 rounded-full font-bold text-xs ${item.sumIterations > 0
                                 ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
                                 : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
-                            }`}>
+                              }`}>
                               {item.sumIterations}
                             </span>
                           </td>
-                          <td className="py-3 px-4 text-right font-bold text-indigo-600 dark:text-indigo-400">
+                          <td className="py-2.5 px-3 text-right font-bold text-cyan-700 dark:text-cyan-400">
                             {formatCount(item.sumChanges)}
                           </td>
                         </tr>
@@ -1367,23 +1366,23 @@ export default function ResourceTracker() {
           {activeTab === 'weekly' && (
             <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
               <div className="overflow-x-auto">
-                <table className="w-full text-sm text-left border-collapse">
+                <table className="w-full text-xs text-left border-collapse">
                   <thead>
-                    <tr className="bg-slate-800 text-white dark:bg-indigo-950 dark:text-indigo-100 border-b border-slate-700">
-                      <th className="py-3 px-4 font-bold text-xs uppercase tracking-wider sticky left-0 z-10 bg-slate-800 dark:bg-indigo-950 min-w-[200px]">
+                    <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">
+                      <th className="py-2.5 px-3 font-bold text-xs uppercase tracking-wider sticky left-0 z-10 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold min-w-[200px]">
                         Month / Task Type
                       </th>
                       {view3Data.weeks.map(wk => (
-                        <th key={wk} className="py-3 px-3 font-semibold text-xs text-right whitespace-nowrap min-w-[90px]">
+                        <th key={wk} className="py-2.5 px-2.5 font-semibold text-xs text-right whitespace-nowrap min-w-[90px]">
                           {wk}
                         </th>
                       ))}
-                      <th className="py-3 px-4 font-bold text-xs uppercase tracking-wider text-right bg-slate-900 dark:bg-indigo-900 min-w-[110px]">
+                      <th className="py-2.5 px-3 font-bold text-xs uppercase tracking-wider text-right bg-slate-100/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold min-w-[110px]">
                         Grand Total
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
                     {view3Data.months.map(m => {
                       const isExpanded = expandedMonths[m.month];
                       const taskTypes = Object.values(m.byTaskType);
@@ -1391,11 +1390,11 @@ export default function ResourceTracker() {
                       return (
                         <React.Fragment key={m.month}>
                           {/* Main Month Row */}
-                          <tr className="hover:bg-indigo-50/40 dark:hover:bg-slate-800/60 transition-colors group font-semibold text-slate-800 dark:text-slate-100">
-                            <td className="py-3 px-4 sticky left-0 z-10 bg-white dark:bg-slate-900 group-hover:bg-indigo-50/40 dark:group-hover:bg-slate-800/60 flex items-center gap-2">
+                          <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors group font-semibold text-slate-800 dark:text-slate-100">
+                            <td className="py-2.5 px-3 sticky left-0 z-10 bg-white dark:bg-slate-900 group-hover:bg-slate-50 dark:group-hover:bg-slate-800/40 flex items-center gap-2">
                               <button
                                 onClick={() => toggleExpandMonth(m.month)}
-                                className="p-1 rounded-md hover:bg-slate-200 dark:hover:bg-slate-700 text-indigo-600 dark:text-indigo-400 transition-colors cursor-pointer"
+                                className="p-1 rounded-md hover:bg-slate-200 dark:hover:bg-slate-700 text-cyan-700 dark:text-cyan-400 transition-colors cursor-pointer"
                                 title="Expand Task Type breakdown"
                               >
                                 {isExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
@@ -1406,7 +1405,7 @@ export default function ResourceTracker() {
                             {view3Data.weeks.map(wk => {
                               const val = m.byWeek[wk];
                               return (
-                                <td key={wk} className="py-3 px-3 text-right font-medium">
+                                <td key={wk} className="py-2.5 px-2.5 text-right font-medium">
                                   {val ? (
                                     <span className="text-slate-800 dark:text-slate-200">{val}</span>
                                   ) : (
@@ -1416,7 +1415,7 @@ export default function ResourceTracker() {
                               );
                             })}
 
-                            <td className="py-3 px-4 text-right font-bold text-indigo-600 dark:text-indigo-400 bg-slate-50/60 dark:bg-slate-800/30">
+                            <td className="py-2.5 px-3 text-right font-bold text-cyan-700 dark:text-cyan-400 bg-slate-50/60 dark:bg-slate-800/30">
                               {m.total}
                             </td>
                           </tr>
@@ -1453,7 +1452,7 @@ export default function ResourceTracker() {
                   </tbody>
                   {/* Summary Grand Total Footer */}
                   <tfoot>
-                    <tr className="bg-slate-100 dark:bg-slate-800/80 font-bold text-slate-900 dark:text-slate-100 border-t-2 border-slate-300 dark:border-slate-700">
+                    <tr className="bg-slate-50 dark:bg-slate-800/70 font-bold text-slate-900 dark:text-slate-100 border-t-2 border-slate-200 dark:border-slate-700 text-xs">
                       <td className="py-3.5 px-4 sticky left-0 z-10 bg-slate-100 dark:bg-slate-800/80 text-sm">
                         Grand Total
                       </td>
@@ -1462,7 +1461,7 @@ export default function ResourceTracker() {
                           {view3Data.weekGrandTotals[wk] ? view3Data.weekGrandTotals[wk].toLocaleString() : '-'}
                         </td>
                       ))}
-                      <td className="py-3.5 px-4 text-right text-base text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/50">
+                      <td className="py-3.5 px-4 text-right text-base text-cyan-800 dark:text-cyan-300 bg-cyan-500/10 dark:bg-cyan-950/50">
                         {view3Data.totalAllWeeks.toLocaleString()}
                       </td>
                     </tr>
@@ -1517,7 +1516,7 @@ export default function ResourceTracker() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {view4Data.allEnvironments.map(env => {
                   const styles = getEnvBadgeStyles(env.name);
-                  const sharePercent = view4Data.overallGrandTotal > 0 
+                  const sharePercent = view4Data.overallGrandTotal > 0
                     ? ((env.total / view4Data.overallGrandTotal) * 100).toFixed(1)
                     : '0.0';
                   const isSelected = selectedEnvFilter === env.name;
@@ -1525,14 +1524,13 @@ export default function ResourceTracker() {
                   const topTaskType = env.taskTypesList?.length > 0 ? env.taskTypesList[0].name : 'N/A';
 
                   return (
-                    <div 
+                    <div
                       key={env.name}
                       onClick={() => setSelectedEnvFilter(selectedEnvFilter === env.name ? 'ALL' : env.name)}
-                      className={`bg-white dark:bg-slate-900 p-5 rounded-2xl border transition-all cursor-pointer shadow-xs hover:shadow-md ${styles.border} ${
-                        isSelected 
-                          ? 'ring-2 ring-indigo-500 dark:ring-indigo-400 border-indigo-400 dark:border-indigo-600' 
+                      className={`bg-white dark:bg-slate-900 p-5 rounded-2xl border transition-all cursor-pointer shadow-xs hover:shadow-md ${styles.border} ${isSelected
+                          ? 'ring-2 ring-indigo-500 dark:ring-indigo-400 border-indigo-400 dark:border-indigo-600'
                           : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
-                      }`}
+                        }`}
                       title={isSelected ? 'Click to show all environments' : `Click to filter by ${env.name}`}
                     >
                       <div className="flex items-center justify-between">
@@ -1550,12 +1548,12 @@ export default function ResourceTracker() {
                           <div className="text-2xl font-bold text-slate-900 dark:text-slate-50">
                             {formatCount(env.total)}
                           </div>
-                          <div className="text-[11px] text-slate-400 dark:text-slate-500">
+                          <div className="text-xs text-slate-400 dark:text-slate-500">
                             Changes in {selectedMonth === 'ALL' ? 'All Months' : `${selectedMonth} 2026`}
                           </div>
                         </div>
                         {isSelected && (
-                          <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 bg-indigo-600 text-white rounded-md">
+                          <span className="text-xs uppercase font-bold tracking-wider px-2 py-0.5 bg-indigo-600 text-white rounded-md">
                             Filtered
                           </span>
                         )}
@@ -1563,7 +1561,7 @@ export default function ResourceTracker() {
 
                       {/* Share Progress Bar */}
                       <div className="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full mt-3 overflow-hidden">
-                        <div 
+                        <div
                           className={`h-full rounded-full transition-all duration-500 ${styles.bar}`}
                           style={{ width: `${Math.min(parseFloat(sharePercent) || 0, 100)}%` }}
                         />
@@ -1573,18 +1571,18 @@ export default function ResourceTracker() {
                       <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-2 text-xs text-slate-500 dark:text-slate-400">
                         <div>
                           <span className="font-semibold text-slate-700 dark:text-slate-300">{env.taskCount}</span> tasks
-                          <span className="text-[11px] text-slate-400 ml-1">({env.wmrs.size} WMRs)</span>
+                          <span className="text-xs text-slate-400 ml-1">({env.wmrs.size} WMRs)</span>
                         </div>
                         <div className="text-right">
                           <span className="font-semibold text-slate-700 dark:text-slate-300">{env.resourcesList.length}</span> team members
                         </div>
-                        <div className="col-span-2 flex items-center justify-between text-[11px] pt-1">
+                        <div className="col-span-2 flex items-center justify-between text-xs pt-1">
                           <span className="text-slate-400">FTR Quality:</span>
                           <span className="font-bold text-emerald-600 dark:text-emerald-400">{ftrRate}%</span>
                         </div>
-                        <div className="col-span-2 flex items-center justify-between text-[11px]">
+                        <div className="col-span-2 flex items-center justify-between text-xs">
                           <span className="text-slate-400">Top Task Type:</span>
-                          <span className="font-semibold text-indigo-600 dark:text-indigo-400 truncate max-w-[140px]" title={topTaskType}>{topTaskType}</span>
+                          <span className="font-semibold text-cyan-700 dark:text-cyan-400 truncate max-w-[140px]" title={topTaskType}>{topTaskType}</span>
                         </div>
                       </div>
                     </div>
@@ -1605,32 +1603,32 @@ export default function ResourceTracker() {
                   </div>
 
                   <div className="text-xs text-slate-400 italic">
-                    💡 Tip: Click any <span className="font-semibold text-indigo-600 dark:text-indigo-400">Task Type</span> to open full related task details list.
+                    💡 Tip: Click any <span className="font-semibold text-cyan-700 dark:text-cyan-400">Task Type</span> to open full related task details list.
                   </div>
                 </div>
 
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm text-left border-collapse">
+                  <table className="w-full text-xs text-left border-collapse">
                     <thead>
-                      <tr className="bg-slate-800 text-white dark:bg-indigo-950 dark:text-indigo-100 border-b border-slate-700">
-                        <th className="py-3 px-4 font-bold text-xs uppercase tracking-wider sticky left-0 z-10 bg-slate-800 dark:bg-indigo-950 min-w-[260px]">
+                      <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">
+                        <th className="py-2.5 px-3 font-bold text-xs uppercase tracking-wider sticky left-0 z-10 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold min-w-[260px]">
                           Environment / {envSubViewBy === 'resources' ? 'Team Member' : 'Task Type'}
                         </th>
                         {(envTimeView === 'daily' ? view4Data.dates : view4Data.weeks).map(col => (
-                          <th key={col} className="py-3 px-3 font-semibold text-xs text-right whitespace-nowrap min-w-[85px]">
+                          <th key={col} className="py-2.5 px-2.5 font-semibold text-xs text-right whitespace-nowrap min-w-[85px]">
                             {col}
                           </th>
                         ))}
-                        <th className="py-3 px-4 font-bold text-xs uppercase tracking-wider text-right bg-slate-900 dark:bg-indigo-900 min-w-[120px]">
+                        <th className="py-2.5 px-3 font-bold text-xs uppercase tracking-wider text-right bg-slate-100/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold min-w-[120px]">
                           Grand Total
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
                       {view4Data.filteredEnvironments.length === 0 ? (
                         <tr>
-                          <td 
-                            colSpan={(envTimeView === 'daily' ? view4Data.dates.length : view4Data.weeks.length) + 2} 
+                          <td
+                            colSpan={(envTimeView === 'daily' ? view4Data.dates.length : view4Data.weeks.length) + 2}
                             className="py-12 text-center text-slate-400"
                           >
                             No environment records found for this period.
@@ -1647,12 +1645,12 @@ export default function ResourceTracker() {
                           return (
                             <Fragment key={env.name}>
                               {/* Primary Environment Row */}
-                              <tr className="hover:bg-indigo-50/40 dark:hover:bg-slate-800/60 transition-colors group font-semibold text-slate-800 dark:text-slate-100">
-                                <td className="py-3 px-4 sticky left-0 z-10 bg-white dark:bg-slate-900 group-hover:bg-indigo-50/40 dark:group-hover:bg-slate-800/60 flex items-center justify-between">
+                              <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors group font-semibold text-slate-800 dark:text-slate-100">
+                                <td className="py-2.5 px-3 sticky left-0 z-10 bg-white dark:bg-slate-900 group-hover:bg-slate-50 dark:group-hover:bg-slate-800/40 flex items-center justify-between">
                                   <div className="flex items-center gap-2">
                                     <button
                                       onClick={() => toggleExpandEnvironment(env.name)}
-                                      className="p-1 rounded-md hover:bg-slate-200 dark:hover:bg-slate-700 text-indigo-600 dark:text-indigo-400 transition-colors cursor-pointer"
+                                      className="p-1 rounded-md hover:bg-slate-200 dark:hover:bg-slate-700 text-cyan-700 dark:text-cyan-400 transition-colors cursor-pointer"
                                       title={isExpanded ? 'Collapse' : 'Expand breakdown'}
                                     >
                                       {isExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
@@ -1662,7 +1660,7 @@ export default function ResourceTracker() {
                                     </span>
                                     <span className="font-bold text-slate-800 dark:text-slate-100">Total</span>
                                   </div>
-                                  <span className="text-[11px] text-slate-400 font-normal pr-2">
+                                  <span className="text-xs text-slate-400 font-normal pr-2">
                                     {env.taskCount} tasks
                                   </span>
                                 </td>
@@ -1670,7 +1668,7 @@ export default function ResourceTracker() {
                                 {cols.map(col => {
                                   const val = isDaily ? env.byDate[col] : env.byWeek[col];
                                   return (
-                                    <td key={col} className="py-3 px-3 text-right font-medium">
+                                    <td key={col} className="py-2.5 px-2.5 text-right font-medium">
                                       {val ? (
                                         <span className="text-slate-800 dark:text-slate-200">{formatCount(val)}</span>
                                       ) : (
@@ -1680,7 +1678,7 @@ export default function ResourceTracker() {
                                   );
                                 })}
 
-                                <td className="py-3 px-4 text-right font-bold text-indigo-600 dark:text-indigo-400 bg-slate-50/60 dark:bg-slate-800/30">
+                                <td className="py-2.5 px-3 text-right font-bold text-cyan-700 dark:text-cyan-400 bg-slate-50/60 dark:bg-slate-800/30">
                                   {formatCount(env.total)}
                                 </td>
                               </tr>
@@ -1708,7 +1706,7 @@ export default function ResourceTracker() {
                                         >
                                           <Tag className="w-3.5 h-3.5 text-indigo-500" />
                                           <span>{item.name}</span>
-                                          <span className="text-[10px] font-normal text-indigo-500 dark:text-indigo-400 ml-1 underline decoration-dotted group-hover/btn:underline">
+                                          <span className="text-xs font-normal text-indigo-500 dark:text-indigo-400 ml-1 underline decoration-dotted group-hover/btn:underline">
                                             ({item.taskCount} {item.taskCount === 1 ? 'task' : 'tasks'} • View Details ↗)
                                           </span>
                                         </button>
@@ -1717,7 +1715,7 @@ export default function ResourceTracker() {
                                       )}
                                     </div>
                                     {envSubViewBy !== 'taskTypes' && (
-                                      <span className="text-[10px] text-slate-400 font-normal pr-2">
+                                      <span className="text-xs text-slate-400 font-normal pr-2">
                                         {item.taskCount} {item.taskCount === 1 ? 'task' : 'tasks'}
                                       </span>
                                     )}
@@ -1748,7 +1746,7 @@ export default function ResourceTracker() {
                     </tbody>
                     {/* Summary Grand Total Footer */}
                     <tfoot>
-                      <tr className="bg-slate-100 dark:bg-slate-800/80 font-bold text-slate-900 dark:text-slate-100 border-t-2 border-slate-300 dark:border-slate-700">
+                      <tr className="bg-slate-50 dark:bg-slate-800/70 font-bold text-slate-900 dark:text-slate-100 border-t-2 border-slate-200 dark:border-slate-700 text-xs">
                         <td className="py-3.5 px-4 sticky left-0 z-10 bg-slate-100 dark:bg-slate-800/80 text-sm">
                           Grand Total {selectedEnvFilter !== 'ALL' ? `(${selectedEnvFilter})` : ''}
                         </td>
@@ -1763,7 +1761,7 @@ export default function ResourceTracker() {
                             </td>
                           );
                         })}
-                        <td className="py-3.5 px-4 text-right text-base text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/50">
+                        <td className="py-3.5 px-4 text-right text-base text-cyan-800 dark:text-cyan-300 bg-cyan-500/10 dark:bg-cyan-950/50">
                           {formatCount(view4Data.filteredEnvironments.reduce((sum, e) => sum + e.total, 0))}
                         </td>
                       </tr>
@@ -1780,11 +1778,11 @@ export default function ResourceTracker() {
       {/* TASK TYPE RELATED DETAILS MODAL */}
       {/* ======================================================== */}
       {activeTaskTypeDetails && (
-        <div 
+        <div
           className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-6"
           onClick={() => setActiveTaskTypeDetails(null)}
         >
-          <div 
+          <div
             className="bg-white dark:bg-slate-900 rounded-3xl max-w-5xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] flex flex-col border border-slate-200 dark:border-slate-800 animate-in fade-in zoom-in-95 duration-150"
             onClick={(e) => e.stopPropagation()}
           >
@@ -1815,7 +1813,7 @@ export default function ResourceTracker() {
                 </div>
               </div>
 
-              <button 
+              <button
                 onClick={() => setActiveTaskTypeDetails(null)}
                 className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                 title="Close"
@@ -1832,7 +1830,7 @@ export default function ResourceTracker() {
               </div>
               <div>
                 <div className="text-xs text-slate-400">Total Changes</div>
-                <div className="text-xl font-bold text-indigo-600 dark:text-indigo-400">
+                <div className="text-xl font-bold text-cyan-700 dark:text-cyan-400">
                   {formatCount(activeTaskTypeDetails.records.reduce((acc, r) => acc + (r.changesCount || 0), 0))}
                 </div>
               </div>
@@ -1919,7 +1917,7 @@ export default function ResourceTracker() {
                     <th className="py-2.5 px-3 font-semibold whitespace-nowrap min-w-[70px]">Page</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
                   {(() => {
                     const q = taskDetailsSearch.toLowerCase().trim();
                     const filtered = activeTaskTypeDetails.records.filter(r => {
@@ -1945,37 +1943,36 @@ export default function ResourceTracker() {
 
                     return filtered.map((rec, idx) => (
                       <tr key={idx} className="hover:bg-indigo-50/30 dark:hover:bg-slate-800/40 transition-colors">
-                        <td className="py-2.5 px-3 text-center text-slate-400 font-mono text-[11px]">{idx + 1}</td>
-                        <td className="py-2.5 px-3 whitespace-nowrap text-slate-600 dark:text-slate-400 font-medium font-mono text-[11px]">{rec.date}</td>
-                        <td className="py-2.5 px-3 whitespace-nowrap text-slate-500 text-[11px]">{rec.week}</td>
+                        <td className="py-2.5 px-3 text-center text-slate-400 font-mono text-xs">{idx + 1}</td>
+                        <td className="py-2.5 px-3 whitespace-nowrap text-slate-600 dark:text-slate-400 font-medium font-mono text-xs">{rec.date}</td>
+                        <td className="py-2.5 px-3 whitespace-nowrap text-slate-500 text-xs">{rec.week}</td>
                         <td className="py-2.5 px-4 font-medium text-slate-800 dark:text-slate-200">
                           <div className="flex flex-col">
-                            <span className="font-bold text-indigo-600 dark:text-indigo-400">{rec.wmrKey}</span>
-                            <span className="text-[11px] text-slate-600 dark:text-slate-400 line-clamp-1" title={rec.wmr}>
+                            <span className="font-bold text-cyan-700 dark:text-cyan-400">{rec.wmrKey}</span>
+                            <span className="text-xs text-slate-600 dark:text-slate-400 line-clamp-1" title={rec.wmr}>
                               {rec.wmr.replace(rec.wmrKey, '').replace(/^[:\-\s]+/, '').trim() || rec.wmr}
                             </span>
                           </div>
                         </td>
-                        <td className="py-2.5 px-3 text-slate-500 font-mono text-[11px]">{rec.almId || '-'}</td>
+                        <td className="py-2.5 px-3 text-slate-500 font-mono text-xs">{rec.almId || '-'}</td>
                         <td className="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-200">{rec.resource}</td>
                         <td className="py-2.5 px-3">
-                          <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[11px]">
+                          <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs">
                             {rec.jobCategory || '-'}
                           </span>
                         </td>
-                        <td className="py-2.5 px-3 text-right font-bold text-indigo-600 dark:text-indigo-400">
+                        <td className="py-2.5 px-3 text-right font-bold text-cyan-700 dark:text-cyan-400">
                           {formatCount(rec.changesCount)}
                         </td>
                         <td className="py-2.5 px-3 text-center">
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                            rec.qcStatus === 'FTR'
+                          <span className={`px-2 py-0.5 rounded text-xs font-bold ${rec.qcStatus === 'FTR'
                               ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
                               : 'bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300'
-                          }`}>
+                            }`}>
                             {rec.qcStatus || 'FTR'}
                           </span>
                         </td>
-                        <td className="py-2.5 px-3 text-slate-500 text-[11px]">{rec.pageType || '-'}</td>
+                        <td className="py-2.5 px-3 text-slate-500 text-xs">{rec.pageType || '-'}</td>
                       </tr>
                     ));
                   })()}

@@ -28,6 +28,8 @@ dist-ssr
 *.sqlite-journal
 database.sqlite-shm
 database.sqlite-wal
+*.backup
+*.db
 # Environment variables
 .env
 .env.*

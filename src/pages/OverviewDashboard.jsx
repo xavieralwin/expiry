@@ -84,67 +84,114 @@ export default function OverviewDashboard() {
   }
 
   return (
-    <div className="p-8 pb-20">
-      <header className="mb-8 block">
-        <h2 className="text-3xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-           <LayoutDashboard className="w-8 h-8 text-purple-600 dark:text-purple-400" />
-           Overview Dashboard
-        </h2>
-        <p className="text-slate-500 dark:text-slate-400 mt-1">High-level insights into your URL ecosystem.</p>
+    <div className="p-6 md:p-8 pb-20 w-full space-y-6">
+      <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800/80">
+        <div>
+          <div className="flex items-center gap-2.5">
+            <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
+              <LayoutDashboard className="w-6 h-6" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+                  Overview Dashboard
+                </h2>
+                <span className="px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">
+                  Live Telemetry
+                </span>
+              </div>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                Lifecycle monitoring, certificate alerts, and hosting distribution.
+              </p>
+            </div>
+          </div>
+        </div>
       </header>
 
-      {/* Primary KPI Cards matching requested colors */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 mt-4">
-        {/* Lilac / Purple: Total Records */}
-        <div className="bg-[#a78bfa] rounded-3xl p-6 shadow-sm border border-purple-200 flex flex-col justify-between h-40">
-          <div className="flex justify-between items-start text-purple-900">
-            <h3 className="font-semibold text-lg opacity-80">Total Tracked</h3>
-            <div className="bg-white/30 p-2 rounded-xl">
-               <Monitor className="w-5 h-5 text-purple-950" />
+      {/* Enterprise KPI Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Total Tracked */}
+        <div className="bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold tracking-wider text-slate-500 dark:text-slate-400 uppercase">
+              Total Tracked
+            </span>
+            <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
+              <Monitor className="w-4 h-4" />
             </div>
           </div>
-          <div>
-            <p className="text-5xl font-bold text-purple-950">{stats.total.toLocaleString()}</p>
+          <div className="mt-4 flex items-baseline justify-between">
+            <span className="text-2xl font-bold font-mono tracking-tight text-slate-900 dark:text-white tabular-nums">
+              {stats.total.toLocaleString()}
+            </span>
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">
+              Tracked
+            </span>
           </div>
+          <p className="text-xs text-slate-400 dark:text-slate-500 mt-2">Active catalog footprint</p>
         </div>
 
-        {/* Mint Green: Live & Active */}
-        <div className="bg-[#86efac] rounded-3xl p-6 shadow-sm border border-green-200 flex flex-col justify-between h-40">
-          <div className="flex justify-between items-start text-green-900">
-            <h3 className="font-semibold text-lg opacity-80">Live / Active</h3>
-            <div className="bg-white/40 p-2 rounded-xl">
-               <Link className="w-5 h-5 text-green-950" />
+        {/* Live & Active */}
+        <div className="bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold tracking-wider text-slate-500 dark:text-slate-400 uppercase">
+              Live / Active
+            </span>
+            <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+              <Link className="w-4 h-4" />
             </div>
           </div>
-          <div>
-            <p className="text-5xl font-bold text-emerald-950">{stats.live.toLocaleString()}</p>
+          <div className="mt-4 flex items-baseline justify-between">
+            <span className="text-2xl font-bold font-mono tracking-tight text-slate-900 dark:text-white tabular-nums">
+              {stats.live.toLocaleString()}
+            </span>
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+              Healthy
+            </span>
           </div>
+          <p className="text-xs text-slate-400 dark:text-slate-500 mt-2">Returning 200 OK</p>
         </div>
 
-        {/* Orange: Expiring Soon */}
-        <div className="bg-orange-500 rounded-3xl p-6 shadow-sm border border-orange-400 flex flex-col justify-between h-40">
-          <div className="flex justify-between items-start text-orange-50">
-            <h3 className="font-semibold text-lg opacity-90">Expiring &lt;30d</h3>
-            <div className="bg-white/20 p-2 rounded-xl">
-               <AlertTriangle className="w-5 h-5 text-white" />
+        {/* Expiring Soon */}
+        <div className="bg-white dark:bg-slate-900 rounded-xl p-4 border border-amber-200/70 dark:border-amber-900/40 shadow-xs hover:border-amber-300 dark:hover:border-amber-800/60 transition-all flex flex-col justify-between">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold tracking-wider text-amber-700 dark:text-amber-400 uppercase">
+              Expiring &lt;30d
+            </span>
+            <div className="p-2 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+              <AlertTriangle className="w-4 h-4" />
             </div>
           </div>
-          <div>
-            <p className="text-5xl font-bold text-white">{stats.expiringSoon.toLocaleString()}</p>
+          <div className="mt-4 flex items-baseline justify-between">
+            <span className="text-2xl font-bold font-mono tracking-tight text-amber-600 dark:text-amber-400 tabular-nums">
+              {stats.expiringSoon.toLocaleString()}
+            </span>
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+              Action Req.
+            </span>
           </div>
+          <p className="text-xs text-amber-600/80 dark:text-amber-400/80 mt-2 font-medium">Requires renewal or extension</p>
         </div>
 
-        {/* Soft Yellow: Vanity URLs */}
-        <div className="bg-[#fef08a] rounded-3xl p-6 shadow-sm border border-yellow-200 flex flex-col justify-between h-40">
-          <div className="flex justify-between items-start text-yellow-900">
-            <h3 className="font-semibold text-lg opacity-80">Vanity URLs</h3>
-            <div className="bg-white/40 p-2 rounded-xl">
-               <Globe className="w-5 h-5 text-yellow-950" />
+        {/* Vanity URLs */}
+        <div className="bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold tracking-wider text-slate-500 dark:text-slate-400 uppercase">
+              Vanity URLs
+            </span>
+            <div className="p-2 rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20">
+              <Globe className="w-4 h-4" />
             </div>
           </div>
-          <div>
-            <p className="text-5xl font-bold text-yellow-950">{stats.vanity.toLocaleString()}</p>
+          <div className="mt-4 flex items-baseline justify-between">
+            <span className="text-2xl font-bold font-mono tracking-tight text-slate-900 dark:text-white tabular-nums">
+              {stats.vanity.toLocaleString()}
+            </span>
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/20">
+              Permanent
+            </span>
           </div>
+          <p className="text-xs text-slate-400 dark:text-slate-500 mt-2">Marketing shortlinks</p>
         </div>
       </div>
 
@@ -152,52 +199,82 @@ export default function OverviewDashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         {/* Left Side: Chart Section */}
-        <div className="col-span-1 lg:col-span-2 bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-sm border border-slate-100 dark:border-slate-800">
-          <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-6">Expiry Forecast</h3>
-          <div className="h-[300px] w-full">
+        <div className="col-span-1 lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-xs border border-slate-200/80 dark:border-slate-800">
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+                Expiry Forecast Timeline
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                Upcoming URL expirations aggregated by month
+              </p>
+            </div>
+            <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 font-medium">
+              <span className="w-2.5 h-2.5 rounded-xs bg-cyan-500"></span>
+              <span>Expirations</span>
+            </div>
+          </div>
+          
+          <div className="h-[280px] w-full">
             {chartData.length > 0 ? (
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                <XAxis dataKey="name" tick={{fill: '#94a3b8', fontSize: 12}} axisLine={false} tickLine={false} />
-                <YAxis tick={{fill: '#94a3b8', fontSize: 12}} axisLine={false} tickLine={false} />
+                <XAxis dataKey="name" tick={{fill: '#94a3b8', fontSize: 11}} axisLine={false} tickLine={false} />
+                <YAxis tick={{fill: '#94a3b8', fontSize: 11}} axisLine={false} tickLine={false} />
                 <Tooltip 
-                  cursor={{fill: 'rgba(241, 245, 249, 0.05)'}}
-                  contentStyle={{ borderRadius: '12px', border: '1px solid #334155', backgroundColor: '#0f172a', color: '#f8fafc', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.3)' }}
+                  cursor={{fill: 'rgba(6, 182, 212, 0.05)'}}
+                  contentStyle={{ 
+                    borderRadius: '12px', 
+                    border: '1px solid #1e293b', 
+                    backgroundColor: '#0a1926', 
+                    color: '#f8fafc', 
+                    boxShadow: '0 4px 12px -2px rgba(0, 0, 0, 0.4)',
+                    fontSize: '12px'
+                  }}
                 />
-                <Bar dataKey="Expirations" fill="#a78bfa" radius={[6, 6, 6, 6]} barSize={40} />
+                <Bar dataKey="Expirations" fill="#06b6d4" radius={[6, 6, 0, 0]} barSize={36} />
               </BarChart>
             </ResponsiveContainer>
             ) : (
-                <div className="h-full flex items-center justify-center text-slate-400 dark:text-slate-500">No chart data near this period.</div>
+              <div className="h-full flex items-center justify-center text-slate-400 dark:text-slate-500 text-sm">
+                No expiration dates recorded for this upcoming period.
+              </div>
             )}
           </div>
         </div>
 
         {/* Right Side: Environment List */}
-        <div className="col-span-1 bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-sm border border-slate-100 dark:border-slate-800">
-          <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-6">Environment Details</h3>
-          
-          <div className="space-y-4">
-            {Object.entries(envStats).filter(([_, val]) => val > 0).map(([env, val]) => (
-              <div key={env} className="bg-[#bfdbfe] dark:bg-blue-950/60 rounded-2xl p-4 flex justify-between items-center bg-opacity-70 dark:bg-opacity-100 border border-transparent dark:border-blue-800/40">
-                <div className="flex items-center gap-3">
-                   <div className="w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400"></div>
-                   <span className="font-semibold text-blue-900 dark:text-blue-200">{env}</span>
-                </div>
-                <div className="bg-white/60 dark:bg-slate-800/80 px-3 py-1 rounded-full text-blue-900 dark:text-blue-200 font-bold shadow-sm text-sm">
-                  {val.toLocaleString()}
-                </div>
-              </div>
-            ))}
+        <div className="col-span-1 bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-xs border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
+          <div>
+            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+              Hosting Topologies
+            </h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 mb-5">
+              Domain distribution across active platforms
+            </p>
             
-            {/* If there are no domains, show empty state */}
-            {Object.values(envStats).every(v => v === 0) && (
-              <div className="text-slate-400 dark:text-slate-500 text-center py-6 text-sm">No environments populated.</div>
-            )}
-            
-            <div className="pt-4 border-t border-slate-100 dark:border-slate-800 mt-4">
-               <p className="text-xs text-slate-500 dark:text-slate-400 text-center uppercase tracking-widest font-semibold">Distribution Summary</p>
+            <div className="space-y-2.5">
+              {Object.entries(envStats).filter(([_, val]) => val > 0).map(([env, val]) => (
+                <div key={env} className="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-3 flex justify-between items-center border border-slate-200/60 dark:border-slate-800 hover:border-cyan-500/30 transition-colors">
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-2 h-2 rounded-full bg-cyan-500"></span>
+                    <span className="font-semibold text-xs text-slate-800 dark:text-slate-200">{env}</span>
+                  </div>
+                  <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-lg bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80 tabular-nums">
+                    {val.toLocaleString()}
+                  </span>
+                </div>
+              ))}
+              
+              {Object.values(envStats).every(v => v === 0) && (
+                <div className="text-slate-400 dark:text-slate-500 text-center py-6 text-sm">No environments populated.</div>
+              )}
             </div>
+          </div>
+
+          <div className="pt-4 border-t border-slate-100 dark:border-slate-800/80 mt-6 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <span>Environments Monitored</span>
+            <span className="font-bold text-cyan-700 dark:text-cyan-400">100% Operational</span>
           </div>
         </div>
 

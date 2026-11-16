@@ -1,16 +1,16 @@
 import { useState, useEffect } from 'react';
-import { 
-  ShieldCheck, 
-  Search, 
-  Plus, 
-  Edit3, 
-  Trash2, 
-  Download, 
-  CheckCircle2, 
-  User, 
-  Server, 
-  X, 
-  Filter, 
+import {
+  ShieldCheck,
+  Search,
+  Plus,
+  Edit3,
+  Trash2,
+  Download,
+  CheckCircle2,
+  User,
+  Server,
+  X,
+  Filter,
   Sparkles,
   Layers,
   Key,
@@ -153,7 +153,7 @@ export default function SOEAccessMatrix() {
   // Filtered resources
   const filteredResources = resources.filter(res => {
     const term = searchQuery.toLowerCase();
-    const matchesSearch = 
+    const matchesSearch =
       (res.name || '').toLowerCase().includes(term) ||
       (res.soeId || '').toLowerCase().includes(term) ||
       (res.email || '').toLowerCase().includes(term);
@@ -190,107 +190,111 @@ export default function SOEAccessMatrix() {
   };
 
   return (
-    <div className="p-6 md:p-8 max-w-7xl mx-auto space-y-6">
-      
+    <div className="p-6 md:p-8 w-full space-y-6">
+
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-6 rounded-2xl text-white shadow-xl">
-        <div className="space-y-1">
-          <div className="flex items-center space-x-2">
-            <div className="p-2 bg-indigo-500/20 rounded-xl border border-indigo-400/30 backdrop-blur-sm">
-              <ShieldCheck className="w-6 h-6 text-indigo-300" />
+      <header className="flex flex-col xl:flex-row justify-between items-start xl:items-center bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-3.5 md:p-4 rounded-xl shadow-2xs gap-3">
+        <div className="flex-shrink-0 min-w-max">
+          <div className="flex items-center gap-2.5">
+            <div className="p-2 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
+              <ShieldCheck className="w-5 h-5" />
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-white">SOE Access</h1>
-            <span className="px-2.5 py-0.5 text-xs font-bold bg-indigo-500/30 text-indigo-200 border border-indigo-400/30 rounded-full">
-              SOE Permissions
-            </span>
+            <div>
+              <div className="flex items-center gap-2">
+                <h2 className="text-base md:text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap">
+                  SOE Access
+                </h2>
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">
+                  SOE Permissions
+                </span>
+              </div>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
+                View, manage, and audit platform access rights for team members across Drupal, Akamai, Moengage, AEM, and ICMS.
+              </p>
+            </div>
           </div>
-          <p className="text-indigo-200/80 text-sm pl-10">
-            View, manage, and audit platform access rights for team members across Drupal, Akamai, Moengage, AEM, and ICMS.
-          </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <button 
+        <div className="flex flex-col md:flex-row items-stretch md:items-center flex-wrap gap-2 w-full xl:justify-end xl:w-auto">
+          <button
             onClick={handleExportCSV}
-            className="flex items-center space-x-2 px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-xl text-sm font-semibold transition-all border border-white/20 cursor-pointer"
+            className="flex items-center justify-center gap-1.5 px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/60 text-slate-700 dark:text-slate-200 rounded-lg text-xs font-semibold transition-all shadow-2xs cursor-pointer"
           >
-            <Download className="w-4 h-4" />
+            <Download className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
             <span>Export CSV</span>
           </button>
 
-          <button 
+          <button
             onClick={handleOpenAddModal}
-            className="flex items-center space-x-2 px-5 py-2.5 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white rounded-xl text-sm font-bold shadow-lg shadow-indigo-500/20 transition-all cursor-pointer"
+            className="flex items-center justify-center gap-1.5 px-3 py-1.5 bg-cyan-600 hover:bg-cyan-700 text-white rounded-lg text-xs font-semibold shadow-xs transition-all cursor-pointer"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-3.5 h-3.5" />
             <span>Add Resource</span>
           </button>
         </div>
-      </div>
+      </header>
 
       {/* Summary KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Resources</p>
-            <p className="text-2xl font-extrabold text-slate-800 dark:text-slate-100 mt-1">{totalResources}</p>
+            <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Resources</p>
+            <p className="text-lg md:text-xl font-bold text-slate-900 dark:text-slate-100 mt-0.5">{totalResources}</p>
           </div>
-          <div className="p-3 bg-slate-100 dark:bg-slate-800 rounded-xl text-slate-600 dark:text-slate-300">
-            <Users className="w-6 h-6" />
+          <div className="p-2 bg-slate-100 dark:bg-slate-800 rounded-lg text-slate-600 dark:text-slate-300">
+            <Users className="w-4 h-4" />
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-amber-200 dark:border-amber-900/60 shadow-sm flex items-center justify-between bg-amber-50/20 dark:bg-amber-950/20">
+        <div className="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-amber-200/70 dark:border-amber-900/40 shadow-2xs flex items-center justify-between bg-amber-50/10 dark:bg-amber-950/10">
           <div>
-            <p className="text-xs font-semibold text-amber-700 dark:text-amber-400 uppercase tracking-wider">AEM Access</p>
-            <p className="text-2xl font-extrabold text-amber-600 dark:text-amber-300 mt-1">{aemAccessCount}</p>
+            <p className="text-[11px] font-semibold text-amber-700 dark:text-amber-400 uppercase tracking-wider">AEM Access</p>
+            <p className="text-lg md:text-xl font-bold text-amber-600 dark:text-amber-300 mt-0.5">{aemAccessCount}</p>
           </div>
-          <div className="p-3 bg-amber-100 dark:bg-amber-900/50 rounded-xl text-amber-700 dark:text-amber-300">
-            <Sparkles className="w-6 h-6" />
+          <div className="p-2 bg-amber-100 dark:bg-amber-900/40 rounded-lg text-amber-700 dark:text-amber-300">
+            <Sparkles className="w-4 h-4" />
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-emerald-200 dark:border-emerald-900/60 shadow-sm flex items-center justify-between bg-emerald-50/20 dark:bg-emerald-950/20">
+        <div className="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-emerald-200/70 dark:border-emerald-900/40 shadow-2xs flex items-center justify-between bg-emerald-50/10 dark:bg-emerald-950/10">
           <div>
-            <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">Drupal Access</p>
-            <p className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-300 mt-1">{drupalAccessCount}</p>
+            <p className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">Drupal Access</p>
+            <p className="text-lg md:text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">{drupalAccessCount}</p>
           </div>
-          <div className="p-3 bg-emerald-100 dark:bg-emerald-900/50 rounded-xl text-emerald-700 dark:text-emerald-300">
-            <Server className="w-6 h-6" />
+          <div className="p-2 bg-emerald-100 dark:bg-emerald-900/40 rounded-lg text-emerald-700 dark:text-emerald-300">
+            <Server className="w-4 h-4" />
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-purple-200 dark:border-purple-900/60 shadow-sm flex items-center justify-between bg-purple-50/20 dark:bg-purple-950/20">
+        <div className="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-cyan-200/70 dark:border-cyan-900/40 shadow-2xs flex items-center justify-between bg-cyan-50/10 dark:bg-cyan-950/10">
           <div>
-            <p className="text-xs font-semibold text-purple-700 dark:text-purple-400 uppercase tracking-wider">Moengage Access</p>
-            <p className="text-2xl font-extrabold text-purple-600 dark:text-purple-300 mt-1">{moengageAccessCount}</p>
+            <p className="text-[11px] font-semibold text-cyan-700 dark:text-cyan-400 uppercase tracking-wider">Moengage Access</p>
+            <p className="text-lg md:text-xl font-bold text-cyan-600 dark:text-cyan-400 mt-0.5">{moengageAccessCount}</p>
           </div>
-          <div className="p-3 bg-purple-100 dark:bg-purple-900/50 rounded-xl text-purple-700 dark:text-purple-300">
-            <Layers className="w-6 h-6" />
+          <div className="p-2 bg-cyan-100 dark:bg-cyan-900/40 rounded-lg text-cyan-700 dark:text-cyan-300">
+            <Layers className="w-4 h-4" />
           </div>
         </div>
       </div>
 
       {/* Control Bar: View Switcher, Search, Filter Pills */}
-      <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
-        
+      <div className="bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-col md:flex-row items-center justify-between gap-3">
+
         {/* View Switcher Tabs */}
         <div className="flex items-center p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 w-full md:w-auto">
-          <button 
+          <button
             onClick={() => setViewMode('person')}
-            className={`flex-1 md:flex-none flex items-center justify-center space-x-2 px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              viewMode === 'person' ? 'bg-white dark:bg-slate-900 text-indigo-900 dark:text-indigo-300 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
-            }`}
+            className={`flex-1 md:flex-none flex items-center justify-center space-x-2 px-3 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer ${viewMode === 'person' ? 'bg-white dark:bg-slate-900 text-indigo-900 dark:text-indigo-300 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+              }`}
           >
             <User className="w-4 h-4" />
             <span>Person Cards View</span>
           </button>
-          
-          <button 
+
+          <button
             onClick={() => setViewMode('system')}
-            className={`flex-1 md:flex-none flex items-center justify-center space-x-2 px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              viewMode === 'system' ? 'bg-white dark:bg-slate-900 text-indigo-900 dark:text-indigo-300 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
-            }`}
+            className={`flex-1 md:flex-none flex items-center justify-center space-x-2 px-3 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer ${viewMode === 'system' ? 'bg-white dark:bg-slate-900 text-indigo-900 dark:text-indigo-300 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+              }`}
           >
             <Server className="w-4 h-4" />
             <span>System Auditor View</span>
@@ -300,12 +304,12 @@ export default function SOEAccessMatrix() {
         {/* Search */}
         <div className="relative w-full md:w-80">
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
-          <input 
+          <input
             type="text"
             placeholder="Search by SOE ID, Name, or Email..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
+            className="w-full pl-8 pr-3 py-1.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 transition-all"
           />
           {searchQuery && (
             <button onClick={() => setSearchQuery('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300">
@@ -327,11 +331,10 @@ export default function SOEAccessMatrix() {
             <button
               key={filter.id}
               onClick={() => setSelectedFilter(filter.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
-                selectedFilter === filter.id
+              className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all whitespace-nowrap cursor-pointer ${selectedFilter === filter.id
                   ? 'bg-indigo-600 text-white shadow-sm'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
-              }`}
+                }`}
             >
               {filter.label}
             </button>
@@ -341,18 +344,18 @@ export default function SOEAccessMatrix() {
 
       {/* Main View Area */}
       {loading ? (
-        <div className="p-12 text-center text-slate-500 dark:text-slate-400 space-y-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <div className="p-12 text-center text-slate-500 dark:text-slate-400 space-y-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
           <div className="w-8 h-8 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
           <p className="text-sm font-medium">Loading SOE Access records...</p>
         </div>
       ) : filteredResources.length === 0 ? (
-        <div className="p-12 text-center text-slate-500 dark:text-slate-400 space-y-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <div className="p-12 text-center text-slate-500 dark:text-slate-400 space-y-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
           <ShieldCheck className="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto" />
           <p className="text-base font-semibold text-slate-700 dark:text-slate-200">No resources found</p>
           <p className="text-xs text-slate-400 dark:text-slate-500">Try adjusting search query or platform filters.</p>
         </div>
       ) : viewMode === 'person' ? (
-        
+
         /* VIEW 1: PERSON PROFILE CARDS GRID */
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filteredResources.map(resource => {
@@ -360,20 +363,20 @@ export default function SOEAccessMatrix() {
             const coveragePercent = Math.round((activeFlags.length / PLATFORMS.length) * 100);
 
             return (
-              <div 
-                key={resource.id} 
-                className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4 group"
+              <div
+                key={resource.id}
+                className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 p-3.5 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between space-y-4 group"
               >
                 <div className="space-y-3">
-                  
+
                   {/* Card Header: Avatar, Name, SOE ID */}
                   <div className="flex items-start justify-between">
                     <div className="flex items-center space-x-3">
-                      <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white font-bold flex items-center justify-center shadow-md shadow-indigo-500/20 text-sm">
+                      <div className="w-9 h-9 rounded-lg text-xs bg-gradient-to-br from-indigo-500 to-purple-600 text-white font-bold flex items-center justify-center shadow-md shadow-indigo-500/20 text-sm">
                         {resource.name ? resource.name.substring(0, 2).toUpperCase() : 'SO'}
                       </div>
                       <div>
-                        <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                        <h3 className="font-bold text-slate-800 dark:text-slate-100 text-sm font-bold group-hover:text-cyan-600 dark:group-hover:text-indigo-400 transition-colors">
                           {resource.name}
                         </h3>
                         <p className="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-2 py-0.5 rounded w-fit mt-0.5 border border-indigo-100 dark:border-indigo-800/40">
@@ -411,7 +414,7 @@ export default function SOEAccessMatrix() {
                       <span className="text-indigo-600 dark:text-indigo-400 font-bold">{activeFlags.length} / {PLATFORMS.length}</span>
                     </div>
                     <div className="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
-                      <div 
+                      <div
                         className="bg-gradient-to-r from-indigo-500 to-purple-600 h-full rounded-full transition-all duration-500"
                         style={{ width: `${coveragePercent}%` }}
                       ></div>
@@ -426,9 +429,9 @@ export default function SOEAccessMatrix() {
                     ) : (
                       <div className="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto pr-1">
                         {activeFlags.map(p => (
-                          <span 
-                            key={p.key} 
-                            className={`px-2 py-0.5 text-[11px] font-bold rounded-md shadow-2xs ${p.color}`}
+                          <span
+                            key={p.key}
+                            className={`px-2 py-0.5 text-xs font-bold rounded-md shadow-2xs ${p.color}`}
                           >
                             {p.label}
                           </span>
@@ -451,7 +454,7 @@ export default function SOEAccessMatrix() {
         </div>
 
       ) : (
-        
+
         /* VIEW 2: SYSTEM ACCESS AUDITOR VIEW (BY PLATFORM) */
         <div className="space-y-4">
           {(() => {
@@ -475,7 +478,7 @@ export default function SOEAccessMatrix() {
 
             if (visiblePlatforms.length === 0) {
               return (
-                <div className="p-12 text-center text-slate-500 dark:text-slate-400 space-y-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <div className="p-12 text-center text-slate-500 dark:text-slate-400 space-y-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
                   <Server className="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto" />
                   <p className="text-base font-semibold text-slate-700 dark:text-slate-200">No platform access matches your filter</p>
                   <p className="text-xs text-slate-400 dark:text-slate-500">Try selecting a different filter pill or clearing your search.</p>
@@ -487,7 +490,7 @@ export default function SOEAccessMatrix() {
               const membersWithAccess = filteredResources.filter(r => r.accessFlags?.[platform.key]);
 
               return (
-                <div key={platform.key} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+                <div key={platform.key} className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 p-3.5 shadow-2xs space-y-3">
                   <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                     <div className="flex items-center space-x-3">
                       <span className={`px-3 py-1 rounded-lg text-xs font-bold shadow-xs ${platform.color}`}>
@@ -497,7 +500,7 @@ export default function SOEAccessMatrix() {
                         Category: <span className="text-slate-800 dark:text-slate-200">{platform.category}</span>
                       </span>
                     </div>
-                    
+
                     <span className="text-xs font-bold px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-full border border-slate-200 dark:border-slate-700">
                       {membersWithAccess.length} Authorized Members
                     </span>
@@ -508,8 +511,8 @@ export default function SOEAccessMatrix() {
                   ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-1">
                       {membersWithAccess.map(member => (
-                        <div 
-                          key={member.id} 
+                        <div
+                          key={member.id}
                           className="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-slate-800/60 hover:bg-indigo-50/50 dark:hover:bg-indigo-950/40 rounded-xl border border-slate-200/80 dark:border-slate-700/80 transition-colors"
                         >
                           <div className="flex items-center space-x-2.5">
@@ -518,13 +521,13 @@ export default function SOEAccessMatrix() {
                             </div>
                             <div>
                               <p className="text-xs font-bold text-slate-800 dark:text-slate-200">{member.name}</p>
-                              <p className="text-[10px] font-mono text-indigo-600 dark:text-indigo-400 font-bold">{member.soeId}</p>
+                              <p className="text-xs font-mono text-cyan-600 dark:text-cyan-400 font-bold">{member.soeId}</p>
                             </div>
                           </div>
 
-                          <button 
+                          <button
                             onClick={() => handleToggleAccessFlag(member, platform.key)}
-                            className="text-[11px] font-semibold text-red-500 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 hover:bg-red-50 dark:hover:bg-red-900/30 px-2 py-1 rounded transition-colors cursor-pointer"
+                            className="text-xs font-semibold text-rose-500 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/30 px-2 py-1 rounded transition-colors cursor-pointer"
                             title="Revoke Access"
                           >
                             Revoke
@@ -543,8 +546,8 @@ export default function SOEAccessMatrix() {
       {/* Permission Switch Manager Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-5 animate-in fade-in zoom-in duration-200 max-h-[90vh] flex flex-col border border-slate-200 dark:border-slate-800">
-            
+          <div className="bg-white dark:bg-slate-900 rounded-xl max-w-2xl w-full p-6 shadow-2xl space-y-5 animate-in fade-in zoom-in duration-200 max-h-[90vh] flex flex-col border border-slate-200 dark:border-slate-800">
+
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
               <h3 className="text-lg font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
@@ -557,12 +560,12 @@ export default function SOEAccessMatrix() {
             </div>
 
             <form onSubmit={handleSaveModal} className="space-y-4 overflow-y-auto pr-1 flex-1">
-              
+
               {/* Profile Inputs */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Resource Name *</label>
-                  <input 
+                  <input
                     type="text"
                     required
                     placeholder="e.g. Alwin"
@@ -574,7 +577,7 @@ export default function SOEAccessMatrix() {
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">SOE ID *</label>
-                  <input 
+                  <input
                     type="text"
                     required
                     placeholder="e.g. AJ26015"
@@ -586,7 +589,7 @@ export default function SOEAccessMatrix() {
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Official Email</label>
-                  <input 
+                  <input
                     type="email"
                     placeholder="name@citi.com"
                     value={formData.email}
@@ -612,7 +615,7 @@ export default function SOEAccessMatrix() {
                     const isGranted = !!formData.accessFlags?.[platform.key];
 
                     return (
-                      <div 
+                      <div
                         key={platform.key}
                         onClick={() => {
                           setFormData({
@@ -623,9 +626,8 @@ export default function SOEAccessMatrix() {
                             }
                           });
                         }}
-                        className={`p-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${
-                          isGranted ? 'bg-indigo-50/70 dark:bg-indigo-950/60 border-indigo-300 dark:border-indigo-700' : 'bg-slate-50/60 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600'
-                        }`}
+                        className={`p-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${isGranted ? 'bg-indigo-50/70 dark:bg-indigo-950/60 border-indigo-300 dark:border-indigo-700' : 'bg-slate-50/60 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600'
+                          }`}
                       >
                         <div className="flex items-center space-x-2">
                           <span className={`w-2.5 h-2.5 rounded-full ${isGranted ? 'bg-indigo-600 dark:bg-indigo-400 animate-pulse' : 'bg-slate-300 dark:bg-slate-600'}`}></span>
@@ -635,12 +637,10 @@ export default function SOEAccessMatrix() {
                         </div>
 
                         {/* Modern Switch UI */}
-                        <div className={`w-9 h-5 rounded-full transition-colors relative flex items-center p-0.5 ${
-                          isGranted ? 'bg-indigo-600 dark:bg-indigo-500' : 'bg-slate-300 dark:bg-slate-600'
-                        }`}>
-                          <div className={`w-4 h-4 rounded-full bg-white dark:bg-slate-100 shadow-md transform transition-transform ${
-                            isGranted ? 'translate-x-4' : 'translate-x-0'
-                          }`}></div>
+                        <div className={`w-9 h-5 rounded-full transition-colors relative flex items-center p-0.5 ${isGranted ? 'bg-indigo-600 dark:bg-indigo-500' : 'bg-slate-300 dark:bg-slate-600'
+                          }`}>
+                          <div className={`w-4 h-4 rounded-full bg-white dark:bg-slate-100 shadow-md transform transition-transform ${isGranted ? 'translate-x-4' : 'translate-x-0'
+                            }`}></div>
                         </div>
                       </div>
                     );
