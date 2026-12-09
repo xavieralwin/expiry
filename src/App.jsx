@@ -11,6 +11,7 @@ import MALeaveTracker from './pages/MALeaveTracker';
 import SOEAccessMatrix from './pages/SOEAccessMatrix';
 import ResourceTracker from './pages/ResourceTracker';
 import CalculatorDiffTracker from './pages/CalculatorDiffTracker';
+import UrlMonitor from './pages/UrlMonitor';
 import Login from './pages/Login';
 import { trackUserVisit } from './lib/analytics';
 
@@ -63,6 +64,7 @@ function App() {
         <Route path="vanity" element={<VanityURLs />} />
         <Route path="akamai" element={<AkamaiRedirects />} />
         <Route path="rewrite-rules" element={<RewriteRules />} />
+        <Route path="url-monitor" element={<UrlMonitor />} />
       </Route>
     </Routes>
   );

@@ -418,6 +418,88 @@ export async function deleteCalculatorVersion(versionId) {
   return res.json();
 }
 
+// ==================== MONITORED URLs API HELPERS ====================
+
+export async function fetchMonitoredUrls() {
+  const res = await fetch(`${API_BASE}/monitor-urls`);
+  if (!res.ok) throw new Error('Failed to fetch monitored URLs');
+  return res.json();
+}
+
+export async function addMonitoredUrl(data) {
+  const res = await fetch(`${API_BASE}/monitor-urls`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error || 'Failed to add URL');
+  }
+  return res.json();
+}
+
+export async function batchImportMonitoredUrls(items) {
+  const res = await fetch(`${API_BASE}/monitor-urls/batch`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ items })
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error || 'Failed to import URLs');
+  }
+  return res.json();
+}
+
+export async function updateMonitoredUrl(id, data) {
+  const res = await fetch(`${API_BASE}/monitor-urls/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  if (!res.ok) throw new Error('Failed to update monitored URL');
+  return res.json();
+}
+
+export async function deleteMonitoredUrl(id) {
+  const res = await fetch(`${API_BASE}/monitor-urls/${id}`, {
+    method: 'DELETE'
+  });
+  if (!res.ok) throw new Error('Failed to delete monitored URL');
+  return res.json();
+}
+
+export async function checkMonitoredUrls(ids = null) {
+  const res = await fetch(`${API_BASE}/monitor-urls/check`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(ids ? { ids } : {})
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error || 'Failed to check URLs');
+  }
+  return res.json();
+}
+
+export async function fetchMonitorSchedule() {
+  const res = await fetch(`${API_BASE}/monitor-urls/schedule`);
+  if (!res.ok) throw new Error('Failed to fetch monitor schedule');
+  return res.json();
+}
+
+export async function updateMonitorSchedule(data) {
+  const res = await fetch(`${API_BASE}/monitor-urls/schedule`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  if (!res.ok) throw new Error('Failed to update monitor schedule');
+  return res.json();
+}
+
+
 
 
 

@@ -272,6 +272,24 @@ export default function Layout() {
           </NavLink>
 
           <NavLink
+            to="/url-monitor"
+            onClick={() => { trackButtonClick('Sidebar - Live URL Monitor'); closeMobileMenu(); }}
+            className={getNavLinkClass}
+          >
+            {({ isActive }) => (
+              <>
+                <Activity className={`w-4 h-4 shrink-0 transition-colors ${isActive ? 'text-cyan-600 dark:text-cyan-400' : 'text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200'}`} />
+                <div className="flex items-center justify-between w-full">
+                  <span>Live URL Monitor</span>
+                  <span className="px-1.5 py-0.5 text-[10px] font-bold rounded bg-cyan-500/15 text-cyan-700 dark:text-cyan-300">
+                    48
+                  </span>
+                </div>
+              </>
+            )}
+          </NavLink>
+
+          <NavLink
             to="/expiring"
             onClick={() => { trackButtonClick('Sidebar - Expiring Soon'); closeMobileMenu(); }}
             className={getNavLinkClass}

@@ -2,7 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import { v4 as uuidv4 } from 'uuid';
-import { initDb } from './db.js';
+import { initDb, parseMonitoredUrlMetadata } from './db.js';
 import nodemailer from 'nodemailer';
 import path from 'path';
 import fs from 'fs';
@@ -27,6 +27,7 @@ initDb().then(database => {
   db = database;
   app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
+    startMonitorScheduler();
   });
 }).catch(err => {
   console.error("Failed to initialize database", err);
@@ -768,6 +769,393 @@ app.delete('/api/calculators/versions/:versionId', async (req, res) => {
     res.status(500).json({ error: 'Failed to delete version' });
   }
 });
+
+// ==================== MONITORED URLs (48 URLs LIVE CHECKER) ====================
+
+const BROWSER_HEADERS = {
+  'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+  'Accept-Language': 'en-US,en;q=0.9',
+  'Cache-Control': 'no-cache'
+};
+
+async function checkSingleUrl(targetUrl) {
+  const startedAt = Date.now();
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12000);
+
+  try {
+    let response = await fetch(targetUrl, {
+      method: 'HEAD',
+      headers: BROWSER_HEADERS,
+      redirect: 'follow',
+      signal: controller.signal
+    });
+
+    // Some servers/WAFs reject HEAD; retry with GET
+    if (response.status === 403 || response.status === 405 || response.status === 400) {
+      response = await fetch(targetUrl, {
+        method: 'GET',
+        headers: BROWSER_HEADERS,
+        redirect: 'follow',
+        signal: controller.signal
+      });
+    }
+
+    const responseTimeMs = Date.now() - startedAt;
+    const httpCode = response.status;
+    const finalUrl = response.url || targetUrl;
+    const contentType = response.headers.get('content-type') || '';
+
+    let soft404 = false;
+    if (httpCode >= 200 && httpCode < 300 && contentType.includes('text/html') && response.body) {
+      try {
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let htmlChunk = '';
+        while (htmlChunk.length < 16384) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          htmlChunk += decoder.decode(value, { stream: true });
+          if (htmlChunk.includes('</title>') || htmlChunk.includes('</head>')) break;
+        }
+        await reader.cancel().catch(() => {});
+        const titleMatch = htmlChunk.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+        const title = titleMatch ? titleMatch[1].trim() : '';
+        if (/page\s*not\s*found|404\s*(error|not\s*found)/i.test(title)) {
+          soft404 = true;
+        }
+      } catch {
+        // Ignore body-read errors if status was already 2xx
+      }
+    } else if (response.body) {
+      await response.body.cancel().catch(() => {});
+    }
+
+    let lastStatus = 'Not Live';
+    let errorMessage = '';
+    if (soft404) {
+      lastStatus = 'Not Live';
+      errorMessage = 'Soft 404 detected in page title';
+    } else if (httpCode >= 200 && httpCode < 300) {
+      lastStatus = 'Live';
+    } else if (httpCode === 403) {
+      lastStatus = 'Blocked (403)';
+      errorMessage = 'Access blocked by WAF / Akamai (HTTP 403)';
+    } else {
+      lastStatus = 'Not Live';
+      errorMessage = `HTTP ${httpCode}`;
+    }
+
+    return {
+      lastStatus,
+      httpCode,
+      finalUrl,
+      contentType: contentType.split(';')[0].trim(),
+      responseTimeMs,
+      errorMessage,
+      lastCheckedAt: new Date().toISOString()
+    };
+  } catch (err) {
+    const responseTimeMs = Date.now() - startedAt;
+    const isTimeout = err.name === 'AbortError';
+    return {
+      lastStatus: 'Error',
+      httpCode: null,
+      finalUrl: targetUrl,
+      contentType: '',
+      responseTimeMs,
+      errorMessage: isTimeout ? 'Request timed out (12s)' : (err.cause?.code || err.message || 'Network error'),
+      lastCheckedAt: new Date().toISOString()
+    };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function runWithConcurrency(items, concurrency, worker) {
+  const results = new Array(items.length);
+  let nextIndex = 0;
+
+  async function next() {
+    while (nextIndex < items.length) {
+      const current = nextIndex++;
+      results[current] = await worker(items[current], current);
+    }
+  }
+
+  const workers = Array.from({ length: Math.min(concurrency, items.length) }, () => next());
+  await Promise.all(workers);
+  return results;
+}
+
+// GET /api/monitor-urls
+app.get('/api/monitor-urls', async (req, res) => {
+  try {
+    const rows = await db.all('SELECT * FROM monitored_urls ORDER BY rowid ASC');
+    res.json(rows);
+  } catch (error) {
+    console.error('Error fetching monitored URLs:', error);
+    res.status(500).json({ error: 'Failed to fetch monitored URLs' });
+  }
+});
+
+// POST /api/monitor-urls
+app.post('/api/monitor-urls', async (req, res) => {
+  try {
+    const { url, name, category } = req.body;
+    if (!url || !url.trim()) {
+      return res.status(400).json({ error: 'URL is required' });
+    }
+    const cleanUrl = url.trim();
+    const parsed = parseMonitoredUrlMetadata(cleanUrl);
+    const id = uuidv4();
+    const now = new Date().toISOString();
+
+    await db.run(
+      `INSERT INTO monitored_urls (id, name, url, domain, category, lastStatus, createdAt, updatedAt)
+       VALUES (?, ?, ?, ?, ?, 'Unchecked', ?, ?)`,
+      [id, name?.trim() || parsed.name, cleanUrl, parsed.domain, category?.trim() || parsed.category, now, now]
+    );
+
+    const created = await db.get('SELECT * FROM monitored_urls WHERE id = ?', [id]);
+    res.status(201).json(created);
+  } catch (error) {
+    console.error('Error creating monitored URL:', error);
+    if (error.message?.includes('UNIQUE')) {
+      return res.status(409).json({ error: 'This URL is already in the monitor list' });
+    }
+    res.status(500).json({ error: 'Failed to create monitored URL' });
+  }
+});
+
+// POST /api/monitor-urls/batch
+app.post('/api/monitor-urls/batch', async (req, res) => {
+  try {
+    const { items } = req.body;
+    if (!Array.isArray(items) || items.length === 0) {
+      return res.status(400).json({ error: 'Items array is required' });
+    }
+
+    const now = new Date().toISOString();
+    let inserted = 0;
+
+    await db.run('BEGIN TRANSACTION');
+    for (const item of items) {
+      const rawUrl = (typeof item === 'string' ? item : item?.url || '').trim();
+      if (!rawUrl) continue;
+      const parsed = parseMonitoredUrlMetadata(rawUrl);
+      const name = (typeof item === 'object' && item?.name?.trim()) || parsed.name;
+      const category = (typeof item === 'object' && item?.category?.trim()) || parsed.category;
+
+      const result = await db.run(
+        `INSERT OR IGNORE INTO monitored_urls (id, name, url, domain, category, lastStatus, createdAt, updatedAt)
+         VALUES (?, ?, ?, ?, ?, 'Unchecked', ?, ?)`,
+        [uuidv4(), name, rawUrl, parsed.domain, category, now, now]
+      );
+      if (result.changes > 0) inserted++;
+    }
+    await db.run('COMMIT');
+
+    const rows = await db.all('SELECT * FROM monitored_urls ORDER BY rowid ASC');
+    res.json({ success: true, inserted, rows });
+  } catch (error) {
+    await db.run('ROLLBACK').catch(() => {});
+    console.error('Error batch importing monitored URLs:', error);
+    res.status(500).json({ error: 'Failed to batch import monitored URLs' });
+  }
+});
+
+// PUT /api/monitor-urls/:id
+app.put('/api/monitor-urls/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { url, name, category } = req.body;
+    const existing = await db.get('SELECT * FROM monitored_urls WHERE id = ?', [id]);
+    if (!existing) {
+      return res.status(404).json({ error: 'Monitored URL not found' });
+    }
+
+    const cleanUrl = (url || existing.url).trim();
+    const parsed = parseMonitoredUrlMetadata(cleanUrl);
+    const now = new Date().toISOString();
+
+    await db.run(
+      `UPDATE monitored_urls SET name = ?, url = ?, domain = ?, category = ?, updatedAt = ? WHERE id = ?`,
+      [name?.trim() || parsed.name, cleanUrl, parsed.domain, category?.trim() || parsed.category, now, id]
+    );
+
+    const updated = await db.get('SELECT * FROM monitored_urls WHERE id = ?', [id]);
+    res.json(updated);
+  } catch (error) {
+    console.error('Error updating monitored URL:', error);
+    res.status(500).json({ error: 'Failed to update monitored URL' });
+  }
+});
+
+// DELETE /api/monitor-urls/:id
+app.delete('/api/monitor-urls/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    await db.run('DELETE FROM monitored_urls WHERE id = ?', [id]);
+    res.json({ success: true, id });
+  } catch (error) {
+    console.error('Error deleting monitored URL:', error);
+    res.status(500).json({ error: 'Failed to delete monitored URL' });
+  }
+});
+
+let isMonitorCheckRunning = false;
+
+async function runMonitorCheck(ids = null, triggerType = 'manual') {
+  if (isMonitorCheckRunning) {
+    throw new Error('A URL check is already in progress');
+  }
+  isMonitorCheckRunning = true;
+  const startedAt = new Date().toISOString();
+
+  try {
+    let targets;
+    if (Array.isArray(ids) && ids.length > 0) {
+      const placeholders = ids.map(() => '?').join(',');
+      targets = await db.all(`SELECT * FROM monitored_urls WHERE id IN (${placeholders})`, ids);
+    } else {
+      targets = await db.all('SELECT * FROM monitored_urls ORDER BY rowid ASC');
+    }
+
+    const checkedResults = await runWithConcurrency(targets, 6, async (row) => {
+      const check = await checkSingleUrl(row.url);
+      return { id: row.id, ...check };
+    });
+
+    const finishedAt = new Date().toISOString();
+    await db.run('BEGIN TRANSACTION');
+    for (const item of checkedResults) {
+      await db.run(
+        `UPDATE monitored_urls
+         SET lastStatus = ?, httpCode = ?, finalUrl = ?, contentType = ?, responseTimeMs = ?, errorMessage = ?, lastCheckedAt = ?, updatedAt = ?
+         WHERE id = ?`,
+        [item.lastStatus, item.httpCode, item.finalUrl, item.contentType, item.responseTimeMs, item.errorMessage, item.lastCheckedAt, finishedAt, item.id]
+      );
+    }
+
+    // Record run history when checking all URLs (or scheduled run)
+    if (!ids || ids.length === 0 || triggerType === 'scheduled') {
+      const counts = checkedResults.reduce(
+        (acc, r) => {
+          if (r.lastStatus === 'Live') acc.live++;
+          else if (r.lastStatus === 'Not Live') acc.notLive++;
+          else if (r.lastStatus === 'Blocked (403)') acc.blocked++;
+          else acc.error++;
+          return acc;
+        },
+        { live: 0, notLive: 0, blocked: 0, error: 0 }
+      );
+
+      await db.run(
+        `INSERT INTO monitor_runs (id, triggerType, totalChecked, liveCount, notLiveCount, blockedCount, errorCount, startedAt, finishedAt)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [uuidv4(), triggerType, checkedResults.length, counts.live, counts.notLive, counts.blocked, counts.error, startedAt, finishedAt]
+      );
+
+      // Keep only the latest 30 run logs
+      await db.run(
+        `DELETE FROM monitor_runs WHERE id NOT IN (SELECT id FROM monitor_runs ORDER BY finishedAt DESC LIMIT 30)`
+      );
+
+      const settings = await db.get("SELECT * FROM monitor_settings WHERE id = 'default'");
+      const runsPerDay = settings?.runsPerDay || 6;
+      const intervalMs = (24 / runsPerDay) * 60 * 60 * 1000;
+      const nextRunAt = new Date(Date.now() + intervalMs).toISOString();
+
+      await db.run(
+        `UPDATE monitor_settings SET lastRunAt = ?, nextRunAt = ?, updatedAt = ? WHERE id = 'default'`,
+        [finishedAt, nextRunAt, finishedAt]
+      );
+    }
+
+    await db.run('COMMIT');
+    const rows = await db.all('SELECT * FROM monitored_urls ORDER BY rowid ASC');
+    return { success: true, checkedCount: checkedResults.length, rows };
+  } catch (err) {
+    await db.run('ROLLBACK').catch(() => {});
+    throw err;
+  } finally {
+    isMonitorCheckRunning = false;
+  }
+}
+
+function startMonitorScheduler() {
+  // Check every 60 seconds if a scheduled run is due
+  setInterval(async () => {
+    try {
+      if (!db || isMonitorCheckRunning) return;
+      const settings = await db.get("SELECT * FROM monitor_settings WHERE id = 'default'");
+      if (!settings || !settings.enabled) return;
+
+      const nowMs = Date.now();
+      const nextMs = settings.nextRunAt ? new Date(settings.nextRunAt).getTime() : 0;
+      if (nowMs >= nextMs) {
+        console.log(`[Monitor Scheduler] Running scheduled check (${settings.runsPerDay}x/day)...`);
+        await runMonitorCheck(null, 'scheduled');
+      }
+    } catch (err) {
+      console.error('[Monitor Scheduler] Error during scheduled check:', err);
+    }
+  }, 60 * 1000);
+}
+
+// POST /api/monitor-urls/check - Check all or selected monitored URLs
+app.post('/api/monitor-urls/check', async (req, res) => {
+  try {
+    const { ids } = req.body || {};
+    const result = await runMonitorCheck(ids, 'manual');
+    res.json(result);
+  } catch (error) {
+    console.error('Error checking monitored URLs:', error);
+    const status = error.message?.includes('already in progress') ? 409 : 500;
+    res.status(status).json({ error: error.message || 'Failed to check monitored URLs' });
+  }
+});
+
+// GET /api/monitor-urls/schedule - Get auto-check schedule & recent run history
+app.get('/api/monitor-urls/schedule', async (req, res) => {
+  try {
+    const settings = await db.get("SELECT * FROM monitor_settings WHERE id = 'default'");
+    const runs = await db.all('SELECT * FROM monitor_runs ORDER BY finishedAt DESC LIMIT 15');
+    res.json({ settings, runs, isRunning: isMonitorCheckRunning });
+  } catch (error) {
+    console.error('Error fetching monitor schedule:', error);
+    res.status(500).json({ error: 'Failed to fetch schedule' });
+  }
+});
+
+// PUT /api/monitor-urls/schedule - Update auto-check enabled / runsPerDay
+app.put('/api/monitor-urls/schedule', async (req, res) => {
+  try {
+    const { enabled, runsPerDay } = req.body;
+    const existing = await db.get("SELECT * FROM monitor_settings WHERE id = 'default'");
+    const newEnabled = enabled !== undefined ? (enabled ? 1 : 0) : (existing?.enabled ?? 1);
+    const newRunsPerDay = runsPerDay ? Math.min(24, Math.max(1, Number(runsPerDay))) : (existing?.runsPerDay ?? 6);
+    const intervalMs = (24 / newRunsPerDay) * 60 * 60 * 1000;
+    const baseMs = existing?.lastRunAt ? new Date(existing.lastRunAt).getTime() : Date.now();
+    const nextRunAt = new Date(Math.max(Date.now() + 60000, baseMs + intervalMs)).toISOString();
+    const now = new Date().toISOString();
+
+    await db.run(
+      `UPDATE monitor_settings SET enabled = ?, runsPerDay = ?, nextRunAt = ?, updatedAt = ? WHERE id = 'default'`,
+      [newEnabled, newRunsPerDay, nextRunAt, now]
+    );
+
+    const settings = await db.get("SELECT * FROM monitor_settings WHERE id = 'default'");
+    const runs = await db.all('SELECT * FROM monitor_runs ORDER BY finishedAt DESC LIMIT 15');
+    res.json({ settings, runs, isRunning: isMonitorCheckRunning });
+  } catch (error) {
+    console.error('Error updating monitor schedule:', error);
+    res.status(500).json({ error: 'Failed to update schedule' });
+  }
+});
+
 
 
 
